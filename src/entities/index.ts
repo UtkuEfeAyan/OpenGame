@@ -1,0 +1,1 @@
+export { CarEntity } from './CarEntity';

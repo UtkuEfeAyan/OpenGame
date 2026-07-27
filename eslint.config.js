@@ -30,6 +30,14 @@ export default tseslint.config(
       // template-skills, test cases) — vendored runtime fixtures rather
       // than maintained OpenGame source, so we don't lint them.
       'agent-test/**',
+      // Games the agent generates are build output derived from
+      // game-starter-template, not maintained OpenGame source, so they are
+      // held to the template's own conventions rather than these rules.
+      'my-fishing-game/**',
+      // Vendored third-party asset libraries (Kenney packs). Tiled ships its
+      // tilesets as .tsx, which the TypeScript parser chokes on.
+      'assets/Audio Assets/**',
+      'assets/Visual Assets/**',
     ],
   },
   eslint.configs.recommended,

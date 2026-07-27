@@ -9,12 +9,20 @@ import { ToolErrorType } from './tool-error.js';
 import type { Config } from '../config/config.js';
 import { ToolNames, ToolDisplayNames } from './tool-names.js';
 import { resolveProviderConfig } from '../services/providerConfig.js';
+import * as fs from 'fs/promises';
+import * as path from 'path';
 
 export interface GameTypeClassifierParams {
   /**
    * User's game description or idea
    */
   game_description: string;
+
+  /**
+   * If true (default), check for existing GAME_DESIGN.md first.
+   * If found, extract archetype from it instead of calling the LLM.
+   */
+  skip_if_exists?: boolean;
 }
 
 export interface ClassifierModelConfig {
@@ -92,6 +100,11 @@ class GameTypeClassifierInvocation extends BaseToolInvocation<
 
   async execute(signal: AbortSignal): Promise<ToolResult> {
     try {
+      const existingGddResult = await this.tryExtractFromExistingGDD();
+      if (existingGddResult) {
+        return existingGddResult;
+      }
+
       const systemPrompt = this.buildSystemPrompt();
       const userPrompt = this.buildUserPrompt();
 
@@ -101,7 +114,6 @@ class GameTypeClassifierInvocation extends BaseToolInvocation<
         signal,
       );
 
-      // Parse the JSON result
       const classification = this.parseClassification(result);
 
       const llmContent = this.formatLLMContent(classification);
@@ -124,6 +136,104 @@ class GameTypeClassifierInvocation extends BaseToolInvocation<
         },
       };
     }
+  }
+
+  private async tryExtractFromExistingGDD(): Promise<ToolResult | null> {
+    const skipIfExists = this.params.skip_if_exists !== false;
+    if (!skipIfExists) return null;
+
+    const projectRoot = this.config.getProjectRoot();
+    const candidates = ['GAME_DESIGN.md', 'GAME_DESIGN.MD', 'game_design.md', 'GDD.md', 'gdd.md'];
+
+    let gddContent: string | null = null;
+    let gddPath: string | null = null;
+
+    for (const filename of candidates) {
+      const candidatePath = path.join(projectRoot, filename);
+      try {
+        const content = await fs.readFile(candidatePath, 'utf-8');
+        if (content.trim().length > 0) {
+          gddContent = content;
+          gddPath = candidatePath;
+          break;
+        }
+      } catch {
+        continue;
+      }
+    }
+
+    if (!gddContent || !gddPath) return null;
+
+    const archetype = this.extractArchetypeFromGDD(gddContent);
+    if (!archetype) return null;
+
+    const classification: ClassificationResult = {
+      archetype,
+      reasoning: `Extracted from existing GDD at ${gddPath}`,
+      physicsProfile: this.getPhysicsProfileForArchetype(archetype),
+    };
+
+    const llmContent = this.formatLLMContent(classification);
+    const displayContent = this.formatDisplayContent(classification);
+
+    return {
+      llmContent,
+      returnDisplay: `**Existing GDD Detected**\n\nSource: \`${gddPath}\`\nDetected archetype: \`${archetype}\`\n\n${displayContent}`,
+    };
+  }
+
+  private extractArchetypeFromGDD(content: string): GameArchetype | null {
+    const lower = content.toLowerCase();
+
+    const archetypePatterns: Record<GameArchetype, string[]> = {
+      platformer: ['platformer', 'side-scrolling', 'side view', 'side-view', 'gravity', 'jump', 'mario', 'metroid'],
+      top_down: ['top-down', 'top down', 'overhead', 'zelda', 'bullet hell', 'twin-stick', 'shmup'],
+      grid_logic: ['grid', 'puzzle', 'sokoban', 'match-3', 'match 3', 'chess', 'tactics', 'turn-based', 'tile-based'],
+      tower_defense: ['tower defense', 'tower-defence', 'td game', 'path defense', 'bloons', 'kingdom rush'],
+      ui_heavy: ['card game', 'visual novel', 'idle', 'clicker', 'rhythm', 'ui-driven', 'dialogue'],
+    };
+
+    const archetypeIndicators: Record<GameArchetype, string[]> = {
+      platformer: ['archetype.*platformer', 'type.*platformer', 'genre.*platformer'],
+      top_down: ['archetype.*top_down', 'type.*top_down', 'genre.*top.down'],
+      grid_logic: ['archetype.*grid_logic', 'type.*grid_logic', 'genre.*grid'],
+      tower_defense: ['archetype.*tower_defense', 'type.*tower_defense', 'genre.*tower'],
+      ui_heavy: ['archetype.*ui_heavy', 'type.*ui_heavy', 'genre.*ui'],
+    };
+
+    for (const [archetype, patterns] of Object.entries(archetypeIndicators)) {
+      for (const pattern of patterns) {
+        const regex = new RegExp(pattern, 'i');
+        if (regex.test(content)) {
+          return archetype as GameArchetype;
+        }
+      }
+    }
+
+    for (const [archetype, patterns] of Object.entries(archetypePatterns)) {
+      let matchCount = 0;
+      for (const pattern of patterns) {
+        if (lower.includes(pattern)) {
+          matchCount++;
+        }
+      }
+      if (matchCount >= 2) {
+        return archetype as GameArchetype;
+      }
+    }
+
+    return null;
+  }
+
+  private getPhysicsProfileForArchetype(archetype: GameArchetype): ClassificationResult['physicsProfile'] {
+    const profiles: Record<GameArchetype, ClassificationResult['physicsProfile']> = {
+      platformer: { hasGravity: true, perspective: 'side', movementType: 'continuous' },
+      top_down: { hasGravity: false, perspective: 'top_down', movementType: 'continuous' },
+      grid_logic: { hasGravity: false, perspective: 'top_down', movementType: 'grid' },
+      tower_defense: { hasGravity: false, perspective: 'top_down', movementType: 'path' },
+      ui_heavy: { hasGravity: false, perspective: 'none', movementType: 'ui_only' },
+    };
+    return profiles[archetype];
   }
 
   private buildSystemPrompt(): string {
@@ -431,6 +541,11 @@ export class GameTypeClassifierTool extends BaseDeclarativeTool<
             type: 'string',
             description:
               'The user\'s game idea or description. Can include genre, mechanics, or example games. Example: "I want a game like Terraria" or "A puzzle game where you push boxes"',
+          },
+          skip_if_exists: {
+            type: 'boolean',
+            description:
+              'If true (default), check for existing GAME_DESIGN.md first and extract archetype from it instead of calling the LLM.',
           },
         },
         required: ['game_description'],

@@ -1,0 +1,30 @@
+{
+  "anims": [
+    {
+      "key": "spritesheet-double__anim",
+      "type": "frame",
+      "frames": [
+        {
+          "key": "spritesheet-double",
+          "duration": 150
+        }
+      ],
+      "repeat": -1,
+      "originX": 0.5,
+      "originY": 1
+    },
+    {
+      "key": "spritesheet__anim",
+      "type": "frame",
+      "frames": [
+        {
+          "key": "spritesheet",
+          "duration": 150
+        }
+      ],
+      "repeat": -1,
+      "originX": 0.5,
+      "originY": 1
+    }
+  ]
+}

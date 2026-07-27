@@ -29,6 +29,8 @@ export const ToolNames = {
   GENERATE_TILEMAP: 'generate_tilemap',
   GAME_TYPE_CLASSIFIER: 'classify_game_type',
   GENERATE_GDD: 'generate_gdd',
+  SCAN_ASSETS: 'scan_assets',
+  DISCOVER_ASSETS: 'discover_assets',
   //COPY_TEMPLATE: 'copy_template',
 } as const;
 
@@ -57,6 +59,8 @@ export const ToolDisplayNames = {
   GENERATE_TILEMAP: 'GenerateTilemap',
   GAME_TYPE_CLASSIFIER: 'GameTypeClassifier',
   GENERATE_GDD: 'GenerateGDD',
+  SCAN_ASSETS: 'ScanAssets',
+  DISCOVER_ASSETS: 'DiscoverAssets',
   //COPY_TEMPLATE: 'CopyTemplate',
 } as const;
 

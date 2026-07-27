@@ -1,0 +1,44 @@
+{
+  "backgrounds": {
+    "files": [
+      { "type": "image", "key": "fishing_bg", "url": "assets/PNG/Default/background_terrain.png" },
+      { "type": "image", "key": "shop_bg", "url": "assets/PNG/Default/background_terrain_top.png" }
+    ]
+  },
+  "sprites": {
+    "files": [
+      { "type": "image", "key": "fish_common_bass", "url": "assets/PNG/Default/fish_blue.png" },
+      { "type": "image", "key": "fish_common_perch", "url": "assets/PNG/Default/fish_green.png" },
+      { "type": "image", "key": "fish_uncommon_trout", "url": "assets/PNG/Default/fish_pink.png" },
+      { "type": "image", "key": "fish_uncommon_catfish", "url": "assets/PNG/Default/fish_brown.png" },
+      { "type": "image", "key": "fish_rare_salmon", "url": "assets/PNG/Default/fish_orange.png" },
+      { "type": "image", "key": "fish_rare_pike", "url": "assets/PNG/Default/fish_grey_long_a.png" },
+      { "type": "image", "key": "fish_epic_goldfish", "url": "assets/PNG/Default/fish_red.png" },
+      { "type": "image", "key": "fish_legendary_whale", "url": "assets/PNG/Default/fish_grey_long_b.png" },
+      { "type": "image", "key": "bobber_default", "url": "assets/PNG/Default/rock_a.png" },
+      { "type": "image", "key": "bubble", "url": "assets/PNG/Default/bubble_a.png" },
+      { "type": "image", "key": "seaweed_1", "url": "assets/PNG/Default/seaweed_green_a.png" },
+      { "type": "image", "key": "seaweed_2", "url": "assets/PNG/Default/seaweed_green_b.png" },
+      { "type": "image", "key": "seaweed_3", "url": "assets/PNG/Default/background_seaweed_a.png" },
+      { "type": "image", "key": "rock_deco_1", "url": "assets/PNG/Default/rock_b.png" },
+      { "type": "image", "key": "terrain_sand", "url": "assets/PNG/Default/terrain_sand_a.png" }
+    ]
+  },
+  "audio": {
+    "files": [
+      { "type": "audio", "key": "sfx_cast", "url": "assets/Audio/phaseJump1.ogg" },
+      { "type": "audio", "key": "sfx_catch", "url": "assets/Audio/powerUp1.ogg" },
+      { "type": "audio", "key": "sfx_coin", "url": "assets/Audio/select_001.ogg" },
+      { "type": "audio", "key": "sfx_click", "url": "assets/Audio/click_001.ogg" },
+      { "type": "audio", "key": "sfx_unlock", "url": "assets/Audio/confirmation_001.ogg" },
+      { "type": "audio", "key": "sfx_video_reward", "url": "assets/Audio/threeTone1.ogg" },
+      { "type": "audio", "key": "sfx_fail", "url": "assets/Audio/error_001.ogg" },
+      { "type": "audio", "key": "bgm_lake", "url": "assets/Audio/back_001.ogg" }
+    ]
+  },
+  "animConfig": {
+    "files": [
+      { "type": "json", "key": "animations", "url": "assets/animations.json" }
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "screenSize": {
+    "width": {
+      "value": 540,
+      "type": "number",
+      "description": "Game width in pixels (portrait mobile)"
+    },
+    "height": {
+      "value": 960,
+      "type": "number",
+      "description": "Game height in pixels (portrait mobile)"
+    }
+  },
+  "debugConfig": {
+    "debug": {
+      "value": false,
+      "type": "boolean",
+      "description": "Enable debug mode"
+    }
+  },
+  "renderConfig": {
+    "pixelArt": {
+      "value": false,
+      "type": "boolean",
+      "description": "Enable pixel art rendering"
+    }
+  },
+  "fishingConfig": {
+    "castDuration": { "value": 2000, "type": "number", "description": "Time in ms for cast animation" },
+    "waitMinTime": { "value": 2000, "type": "number", "description": "Minimum wait for fish bite in ms" },
+    "waitMaxTime": { "value": 8000, "type": "number", "description": "Maximum wait for fish bite in ms" },
+    "catchWindow": { "value": 1500, "type": "number", "description": "Time window to tap and catch in ms" },
+    "failCooldown": { "value": 1000, "type": "number", "description": "Cooldown after failed catch in ms" }
+  },
+  "economyConfig": {
+    "startingGold": { "value": 50, "type": "number", "description": "Gold player starts with" },
+    "videoAdGoldReward": { "value": 100, "type": "number", "description": "Gold earned per video ad watched" },
+    "videoAdGoldMultiplier": { "value": 2, "type": "number", "description": "Gold multiplier for next catch after watching ad" },
+    "videoAdSkipCost": { "value": 3, "type": "number", "description": "Number of video ads to skip a fish unlock requirement" },
+    "videoAdCosmeticProgress": { "value": 25, "type": "number", "description": "Percentage progress on video-locked cosmetic per ad" }
+  },
+  "rodConfig": {
+    "basic": { "cost": { "value": 0 }, "catchBonus": { "value": 0 }, "rareFishAccess": { "value": false } },
+    "silver": { "cost": { "value": 500 }, "catchBonus": { "value": 10 }, "rareFishAccess": { "value": false } },
+    "gold": { "cost": { "value": 2000 }, "catchBonus": { "value": 25 }, "rareFishAccess": { "value": true } },
+    "diamond": { "cost": { "value": 10000 }, "catchBonus": { "value": 50 }, "rareFishAccess": { "value": true } }
+  },
+  "hookConfig": {
+    "basic": { "cost": { "value": 0 }, "qualityBonus": { "value": 0 } },
+    "steel": { "cost": { "value": 300 }, "qualityBonus": { "value": 15 } },
+    "golden": { "cost": { "value": 1500 }, "qualityBonus": { "value": 35 } }
+  },
+  "fishConfig": {
+    "common_bass": { "goldValue": { "value": 10 }, "rarity": { "value": "common" }, "unlockRequirement": { "value": null } },
+    "common_perch": { "goldValue": { "value": 8 }, "rarity": { "value": "common" }, "unlockRequirement": { "value": null } },
+    "uncommon_trout": { "goldValue": { "value": 30 }, "rarity": { "value": "uncommon" }, "unlockRequirement": { "value": { "fish": "common_bass", "count": 10 } } },
+    "uncommon_catfish": { "goldValue": { "value": 35 }, "rarity": { "value": "uncommon" }, "unlockRequirement": { "value": { "fish": "common_perch", "count": 15 } } },
+    "rare_salmon": { "goldValue": { "value": 100 }, "rarity": { "value": "rare" }, "unlockRequirement": { "value": { "fish": "uncommon_trout", "count": 5 } } },
+    "rare_pike": { "goldValue": { "value": 120 }, "rarity": { "value": "rare" }, "unlockRequirement": { "value": { "fish": "uncommon_catfish", "count": 5 } } },
+    "epic_goldfish": { "goldValue": { "value": 500 }, "rarity": { "value": "epic" }, "unlockRequirement": { "value": { "fish": "rare_salmon", "count": 10 } } },
+    "legendary_whale": { "goldValue": { "value": 2000 }, "rarity": { "value": "legendary" }, "unlockRequirement": { "value": { "fish": "epic_goldfish", "count": 5 } } }
+  },
+  "skinConfig": {
+    "bobber_gold": { "cost": { "value": 800 }, "unlockType": { "value": "purchase" } },
+    "bobber_neon": { "cost": { "value": 0 }, "unlockType": { "value": "video" }, "videoProgressNeeded": { "value": 4 } },
+    "rod_rainbow": { "cost": { "value": 0 }, "unlockType": { "value": "achievement" }, "achievementId": { "value": "catch_100_fish" } }
+  },
+  "achievementConfig": {
+    "first_catch": { "description": "Catch your first fish", "condition": { "value": "totalFishCaught >= 1" }, "reward": { "value": 50 } },
+    "common_master": { "description": "Catch 50 common fish", "condition": { "value": "sum(common fish) >= 50" }, "reward": { "value": 200 } },
+    "catch_100_fish": { "description": "Catch 100 fish total", "condition": { "value": "totalFishCaught >= 100" }, "reward": { "value": "skin_rod_rainbow" } },
+    "rare_hunter": { "description": "Catch 10 rare fish", "condition": { "value": "sum(rare fish) >= 10" }, "reward": { "value": 500 } },
+    "gold_hoarder": { "description": "Earn 5000 total gold", "condition": { "value": "totalGoldEarned >= 5000" }, "reward": { "value": 1000 } },
+    "legendary_catch": { "description": "Catch a legendary whale", "condition": { "value": "legendary_whale >= 1" }, "reward": { "value": 3000 } },
+    "video_watcher": { "description": "Watch 20 video ads", "condition": { "value": "videosWatched >= 20" }, "reward": { "value": 500 } }
+  }
+}
