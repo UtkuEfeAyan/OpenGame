@@ -1,0 +1,323 @@
+{
+  "backgrounds": {
+    "files": [
+      {
+        "type": "image",
+        "key": "title_bg",
+        "url": "assets/images/backgrounds/title_bg.png"
+      },
+      {
+        "type": "image",
+        "key": "ocean_surface_bg",
+        "url": "assets/images/backgrounds/ocean_surface_bg.png"
+      },
+      {
+        "type": "image",
+        "key": "underwater_bg",
+        "url": "assets/images/backgrounds/underwater_bg.png"
+      },
+      {
+        "type": "image",
+        "key": "shop_bg",
+        "url": "assets/images/backgrounds/shop_bg.png"
+      }
+    ]
+  },
+  "fish": {
+    "files": [
+      {
+        "type": "image",
+        "key": "fish_grey",
+        "url": "assets/images/fish/fish_grey.png"
+      },
+      {
+        "type": "image",
+        "key": "fish_blue",
+        "url": "assets/images/fish/fish_blue.png"
+      },
+      {
+        "type": "image",
+        "key": "fish_brown",
+        "url": "assets/images/fish/fish_brown.png"
+      },
+      {
+        "type": "image",
+        "key": "fish_green",
+        "url": "assets/images/fish/fish_green.png"
+      },
+      {
+        "type": "image",
+        "key": "fish_orange",
+        "url": "assets/images/fish/fish_orange.png"
+      },
+      {
+        "type": "image",
+        "key": "fish_pink",
+        "url": "assets/images/fish/fish_pink.png"
+      },
+      {
+        "type": "image",
+        "key": "fish_red",
+        "url": "assets/images/fish/fish_red.png"
+      },
+      {
+        "type": "image",
+        "key": "fish_grey_long_a",
+        "url": "assets/images/fish/fish_grey_long_a.png"
+      },
+      {
+        "type": "image",
+        "key": "fish_grey_long_b",
+        "url": "assets/images/fish/fish_grey_long_b.png"
+      },
+      {
+        "type": "image",
+        "key": "fish_blue_skeleton",
+        "url": "assets/images/fish/fish_blue_skeleton.png"
+      },
+      {
+        "type": "image",
+        "key": "fish_orange_skeleton",
+        "url": "assets/images/fish/fish_orange_skeleton.png"
+      },
+      {
+        "type": "image",
+        "key": "fish_green_skeleton",
+        "url": "assets/images/fish/fish_green_skeleton.png"
+      },
+      {
+        "type": "image",
+        "key": "fish_red_skeleton",
+        "url": "assets/images/fish/fish_red_skeleton.png"
+      },
+      {
+        "type": "image",
+        "key": "fish_pink_skeleton",
+        "url": "assets/images/fish/fish_pink_skeleton.png"
+      },
+      {
+        "type": "image",
+        "key": "fish_blue_outline",
+        "url": "assets/images/fish/fish_blue_outline.png"
+      },
+      {
+        "type": "image",
+        "key": "fish_grey_long_a_outline",
+        "url": "assets/images/fish/fish_grey_long_a_outline.png"
+      },
+      {
+        "type": "image",
+        "key": "fish_red_outline",
+        "url": "assets/images/fish/fish_red_outline.png"
+      }
+    ]
+  },
+  "decor": {
+    "files": [
+      {
+        "type": "image",
+        "key": "background_rock_a",
+        "url": "assets/images/decor/background_rock_a.png"
+      },
+      {
+        "type": "image",
+        "key": "background_rock_b",
+        "url": "assets/images/decor/background_rock_b.png"
+      },
+      {
+        "type": "image",
+        "key": "background_seaweed_a",
+        "url": "assets/images/decor/background_seaweed_a.png"
+      },
+      {
+        "type": "image",
+        "key": "background_seaweed_b",
+        "url": "assets/images/decor/background_seaweed_b.png"
+      },
+      {
+        "type": "image",
+        "key": "background_seaweed_c",
+        "url": "assets/images/decor/background_seaweed_c.png"
+      },
+      {
+        "type": "image",
+        "key": "background_seaweed_d",
+        "url": "assets/images/decor/background_seaweed_d.png"
+      },
+      {
+        "type": "image",
+        "key": "background_terrain",
+        "url": "assets/images/decor/background_terrain.png"
+      },
+      {
+        "type": "image",
+        "key": "background_terrain_top",
+        "url": "assets/images/decor/background_terrain_top.png"
+      },
+      {
+        "type": "image",
+        "key": "bubble_a",
+        "url": "assets/images/decor/bubble_a.png"
+      },
+      {
+        "type": "image",
+        "key": "bubble_b",
+        "url": "assets/images/decor/bubble_b.png"
+      },
+      {
+        "type": "image",
+        "key": "bubble_c",
+        "url": "assets/images/decor/bubble_c.png"
+      },
+      {
+        "type": "image",
+        "key": "rock_a",
+        "url": "assets/images/decor/rock_a.png"
+      },
+      {
+        "type": "image",
+        "key": "rock_b",
+        "url": "assets/images/decor/rock_b.png"
+      },
+      {
+        "type": "image",
+        "key": "seaweed_grass_a",
+        "url": "assets/images/decor/seaweed_grass_a.png"
+      },
+      {
+        "type": "image",
+        "key": "seaweed_green_a",
+        "url": "assets/images/decor/seaweed_green_a.png"
+      },
+      {
+        "type": "image",
+        "key": "seal_angler",
+        "url": "assets/images/decor/seal_angler.png"
+      },
+      {
+        "type": "image",
+        "key": "boat_side",
+        "url": "assets/images/decor/boat_side.png"
+      }
+    ]
+  },
+  "ui": {
+    "files": [
+      {
+        "type": "image",
+        "key": "gold_icon",
+        "url": "assets/images/ui/gold_icon.png"
+      },
+      {
+        "type": "image",
+        "key": "diamond_icon",
+        "url": "assets/images/ui/diamond_icon.png"
+      },
+      {
+        "type": "image",
+        "key": "rod_icon",
+        "url": "assets/images/ui/rod_icon.png"
+      },
+      { "type": "image", "key": "star", "url": "assets/images/ui/star.png" },
+      {
+        "type": "image",
+        "key": "star_outline",
+        "url": "assets/images/ui/star_outline.png"
+      },
+      {
+        "type": "image",
+        "key": "btn_blue",
+        "url": "assets/images/ui/btn_blue.png"
+      },
+      {
+        "type": "image",
+        "key": "btn_green",
+        "url": "assets/images/ui/btn_green.png"
+      },
+      {
+        "type": "image",
+        "key": "btn_red",
+        "url": "assets/images/ui/btn_red.png"
+      },
+      {
+        "type": "image",
+        "key": "btn_yellow",
+        "url": "assets/images/ui/btn_yellow.png"
+      },
+      {
+        "type": "image",
+        "key": "btn_grey",
+        "url": "assets/images/ui/btn_grey.png"
+      }
+    ]
+  },
+  "audio": {
+    "files": [
+      {
+        "type": "audio",
+        "key": "splash_sfx",
+        "url": "assets/audio/splash_sfx.ogg"
+      },
+      {
+        "type": "audio",
+        "key": "gold_sfx",
+        "url": "assets/audio/gold_sfx.ogg"
+      },
+      {
+        "type": "audio",
+        "key": "diamond_sfx",
+        "url": "assets/audio/diamond_sfx.ogg"
+      },
+      {
+        "type": "audio",
+        "key": "catch_sfx",
+        "url": "assets/audio/catch_sfx.ogg"
+      },
+      {
+        "type": "audio",
+        "key": "escape_sfx",
+        "url": "assets/audio/escape_sfx.ogg"
+      },
+      {
+        "type": "audio",
+        "key": "click_sfx",
+        "url": "assets/audio/click_sfx.ogg"
+      },
+      {
+        "type": "audio",
+        "key": "rollover_sfx",
+        "url": "assets/audio/rollover_sfx.ogg"
+      },
+      {
+        "type": "audio",
+        "key": "rod_buy_sfx",
+        "url": "assets/audio/rod_buy_sfx.ogg"
+      },
+      {
+        "type": "audio",
+        "key": "tier_unlock_sfx",
+        "url": "assets/audio/tier_unlock_sfx.ogg"
+      },
+      {
+        "type": "audio",
+        "key": "ad_reward_sfx",
+        "url": "assets/audio/ad_reward_sfx.ogg"
+      },
+      {
+        "type": "audio",
+        "key": "prestige_sfx",
+        "url": "assets/audio/prestige_sfx.ogg"
+      },
+      {
+        "type": "audio",
+        "key": "dock_bgm",
+        "url": "assets/audio/dock_bgm.ogg"
+      },
+      {
+        "type": "audio",
+        "key": "fishing_bgm",
+        "url": "assets/audio/fishing_bgm.ogg"
+      }
+    ]
+  }
+}
