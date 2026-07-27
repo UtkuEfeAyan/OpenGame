@@ -1,0 +1,37 @@
+{
+  "name": "game-starter-template",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "phaser": "3.90.0",
+    "phaser3-rex-plugins": "^1.1.81"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^21.1.7",
+    "@vitest/coverage-v8": "^3.2.4",
+    "autoprefixer": "^10.5.2",
+    "canvas": "^3.2.0",
+    "globals": "^15.14.0",
+    "jsdom": "^26.1.0",
+    "postcss": "^8.5.16",
+    "tailwindcss": "^3.4.19",
+    "typescript": "~5.8.3",
+    "vite": "^6.2.6",
+    "vitest": "^3.2.4"
+  },
+  "allowScripts": {
+    "canvas@3.2.3": true,
+    "esbuild@0.25.12": true,
+    "fsevents@2.3.3": true
+  }
+}

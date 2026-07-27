@@ -34,6 +34,10 @@ export default tseslint.config(
       // game-starter-template, not maintained OpenGame source, so they are
       // held to the template's own conventions rather than these rules.
       'my-fishing-game/**',
+      // Vendored third-party asset libraries (Kenney packs). Tiled ships its
+      // tilesets as .tsx, which the TypeScript parser chokes on.
+      'assets/Audio Assets/**',
+      'assets/Visual Assets/**',
     ],
   },
   eslint.configs.recommended,

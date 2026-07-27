@@ -38,6 +38,18 @@ export interface GenerateGDDParams {
    * Tool will auto-load archetype-specific rules if not provided
    */
   config_summary?: string;
+
+  /**
+   * If true (default), skip generation when GAME_DESIGN.md already exists
+   * in the project root. The existing GDD will be read and returned instead.
+   */
+  skip_if_exists?: boolean;
+
+  /**
+   * Optional: Custom path to an existing GDD file to use instead of generating.
+   * If provided, the tool reads this file and returns its content.
+   */
+  gdd_path?: string;
 }
 
 export interface GDDModelConfig {
@@ -90,6 +102,11 @@ class GenerateGDDInvocation extends BaseToolInvocation<
 
   async execute(signal: AbortSignal): Promise<ToolResult> {
     try {
+      const existingGdd = await this.findExistingGDD();
+      if (existingGdd) {
+        return this.returnExistingGDD(existingGdd.content, existingGdd.path);
+      }
+
       const systemPrompt = await this.buildSystemPrompt();
       const userPrompt = this.buildUserPrompt();
 
@@ -111,6 +128,7 @@ Save content between <gdd-content> tags to \`GAME_DESIGN.md\`
 ### Phase 3: Assets (use GDD Section 1)
 - Read \`{DOCS_DIR}/asset_protocol.md\`
 - Call \`generate_game_assets\` with the Asset Registry table from **GDD Section 1**
+  - OR call \`scan_assets\` if the user has provided their own assets
 - Call \`generate_tilemap\` with ASCII maps from **GDD Section 4** (NOT for ui_heavy, tower_defense, or grid_logic -- these use code-defined grids)
 - Read \`public/assets/asset-pack.json\` for generated texture keys
 
@@ -146,6 +164,86 @@ DO NOT STOP. CONTINUE TO PHASE 3 NOW.
         },
       };
     }
+  }
+
+  private async findExistingGDD(): Promise<{ content: string; path: string } | null> {
+    const projectRoot = this.config.getProjectRoot();
+
+    if (this.params.gdd_path) {
+      const customPath = path.isAbsolute(this.params.gdd_path)
+        ? this.params.gdd_path
+        : path.join(projectRoot, this.params.gdd_path);
+      try {
+        const content = await fs.readFile(customPath, 'utf-8');
+        return { content, path: customPath };
+      } catch {
+        return null;
+      }
+    }
+
+    const skipIfExists = this.params.skip_if_exists !== false;
+    if (!skipIfExists) return null;
+
+    const candidates = ['GAME_DESIGN.md', 'GAME_DESIGN.MD', 'game_design.md', 'GDD.md', 'gdd.md'];
+    for (const filename of candidates) {
+      const candidatePath = path.join(projectRoot, filename);
+      try {
+        const content = await fs.readFile(candidatePath, 'utf-8');
+        if (content.trim().length > 0) {
+          return { content, path: candidatePath };
+        }
+      } catch {
+        continue;
+      }
+    }
+
+    return null;
+  }
+
+  private returnExistingGDD(content: string, gddPath: string): ToolResult {
+    const archetype = this.params.archetype;
+
+    const llmContent = `<gdd-content>
+${content}
+</gdd-content>
+
+<system-reminder>
+EXISTING GDD LOADED from: \`${gddPath}\`
+
+The user has provided their own Game Design Document. Use this GDD for implementation.
+Archetype: **${archetype}**
+
+## Next Steps (follow GDD sections):
+
+### Phase 3: Assets
+- Check if user has provided assets (look in public/assets/ or user-specified directory)
+- If assets exist: call \`scan_assets\` to import them and build asset-pack.json
+- If NO assets exist: call \`generate_game_assets\` with the Asset Registry from GDD Section 1
+- Call \`generate_tilemap\` with ASCII maps from GDD Section 4 (NOT for ui_heavy, tower_defense, or grid_logic)
+- Read \`public/assets/asset-pack.json\` for texture keys
+
+### Phase 4: Config (use GDD Section 2)
+- MERGE GDD Section 2 values INTO the existing \`src/gameConfig.json\`
+
+### Phase 5: Code Implementation (use GDD Sections 0, 3, 5)
+- **GDD Section 0** has scene keys -> update \`LevelManager.ts\` and \`main.ts\`
+- **GDD Section 3** has entity/scene specifications -> implement each file
+- **GDD Section 5** has the step-by-step roadmap -> follow it as your todo list
+- Read Module Manual \`{DOCS_DIR}/modules/${archetype}/${archetype}.md\` + ALL template source files BEFORE coding
+
+### Phase 6: Verify
+- Read \`{DOCS_DIR}/debug_protocol.md\`
+- Build, test, run
+
+DO NOT STOP. CONTINUE TO PHASE 3 NOW.
+</system-reminder>`;
+
+    const displayPreview = content.length > 500 ? content.substring(0, 500) + '\n\n... (truncated)' : content;
+
+    return {
+      llmContent,
+      returnDisplay: `**Existing GDD Loaded**\n\nSource: \`${gddPath}\`\n\n${displayPreview}`,
+    };
   }
 
   /**
@@ -1277,6 +1375,16 @@ export class GenerateGDDTool extends BaseDeclarativeTool<
             type: 'string',
             description:
               'Optional: Summary of gameConfig.json if already read.',
+          },
+          skip_if_exists: {
+            type: 'boolean',
+            description:
+              'If true (default), skip generation when GAME_DESIGN.md already exists in the project. The existing GDD will be used instead.',
+          },
+          gdd_path: {
+            type: 'string',
+            description:
+              'Optional: Custom path to an existing GDD file to use instead of generating. If provided, this file is read and returned.',
           },
         },
         required: ['raw_user_requirement', 'archetype'],

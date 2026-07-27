@@ -14,6 +14,11 @@
 *.vsix
 bower_components
 eslint.config.js
+# Vendored third-party asset libraries (Kenney packs). Formatting them is
+# pointless and Tiled ships tilesets as .tsx, which Prettier tries to parse
+# as TypeScript and rejects as a syntax error.
+assets/Audio Assets/
+assets/Visual Assets/
 **/generated
 gha-creds-*.json
 junit.xml

@@ -63,6 +63,8 @@ import { TodoWriteTool } from '../tools/todoWrite.js';
 import { ToolRegistry } from '../tools/tool-registry.js';
 import { GameTypeClassifierTool } from '../tools/game-type-classifier.js';
 import { GenerateGDDTool } from '../tools/generate-gdd.js';
+import { ScanAssetsTool } from '../tools/scan-assets.js';
+import { DiscoverAssetsTool } from '../tools/discover-assets.js';
 //import { CopyTemplateTool } from '../tools/copy-template.js';
 import { WebFetchTool } from '../tools/web-fetch.js';
 import { WebSearchTool } from '../tools/web-search/index.js';
@@ -1429,6 +1431,8 @@ export class Config {
     registerCoreTool(GameTypeClassifierTool, this);
     registerCoreTool(GenerateGDDTool, this);
     registerCoreTool(GenerateAssetsTool, this);
+    registerCoreTool(ScanAssetsTool, this);
+    registerCoreTool(DiscoverAssetsTool, this);
     registerCoreTool(GenerateTilemapTool, this);
     //registerCoreTool(CopyTemplateTool, this);
 
