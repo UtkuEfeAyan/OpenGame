@@ -472,6 +472,85 @@ export class FrameExtractionService extends BaseService {
   }
 }
 
+// ============== fal.ai Video Service ==============
+//
+// fal image-to-video / text-to-video endpoints use the same auth and host as
+// images (`Authorization: Key …`, POST https://fal.run/<model-id>), but the
+// response envelope is `{ video: { url } }` rather than `{ images: [...] }`.
+
+interface FalVideoResponse {
+  video?: { url?: string };
+  video_url?: string;
+  detail?: unknown;
+}
+
+export class FalVideoService extends BaseService {
+  private config: VideoModelConfig;
+
+  constructor(config: VideoModelConfig) {
+    super();
+    this.config = config;
+  }
+
+  private async post(
+    model: string,
+    body: Record<string, unknown>,
+  ): Promise<VideoGenerationResponse> {
+    const url = `${this.config.baseUrl}/${model}`;
+
+    const response = await this.fetchWithRetry(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Key ${this.config.apiKey}`,
+      },
+      body: JSON.stringify(body),
+    });
+
+    if (!response.ok) {
+      const errorBody = await response.text();
+      throw new Error(
+        `fal video API failed: ${response.status} - ${errorBody}`,
+      );
+    }
+
+    const data = (await response.json()) as FalVideoResponse;
+    const videoUrl = data.video?.url ?? data.video_url;
+    if (!videoUrl) {
+      throw new Error(
+        `fal video API returned no video URL: ${JSON.stringify(data).slice(0, 300)}`,
+      );
+    }
+    return { videoUrl, taskId: `fal-${Date.now()}` };
+  }
+
+  async generateVideo(
+    baseImageUrl: string,
+    prompt: string,
+    _resolution: string = '720P',
+  ): Promise<VideoGenerationResponse> {
+    this.log(`Generating video with fal I2V: ${prompt.substring(0, 50)}...`);
+
+    return this.post(this.config.modelNameVideo, {
+      prompt,
+      image_url: baseImageUrl,
+    });
+  }
+
+  async generateVideoFromText(
+    prompt: string,
+    _resolution: string = '720P',
+  ): Promise<VideoGenerationResponse> {
+    this.log(`Generating video with fal T2V: ${prompt.substring(0, 50)}...`);
+
+    const model = this.config.modelNameVideoText || this.config.modelNameVideo;
+
+    return this.post(model, {
+      prompt,
+    });
+  }
+}
+
 // ============== Video Service Interface ==============
 
 export interface IVideoService {
@@ -492,13 +571,15 @@ export function createVideoService(config: VideoModelConfig): IVideoService {
   switch (config.modelType) {
     case 'doubao':
       return new DoubaoVideoService(config);
+    case 'fal':
+      return new FalVideoService(config);
     case 'openai-compat':
       // OpenAI-compatible APIs do not have a stable text-to-video / image-to-video
       // surface today (Sora and Veo are not part of the public OpenAI shape).
       // Surface this as an actionable error rather than producing 404s.
       throw new Error(
         'OpenGame video generation does not support the "openai-compat" provider yet. ' +
-          'Set OPENGAME_VIDEO_PROVIDER to "tongyi" or "doubao", or skip animation/audio-from-video ' +
+          'Set OPENGAME_VIDEO_PROVIDER to "tongyi", "doubao", or "fal", or skip animation/audio-from-video ' +
           'generation.',
       );
     case 'tongyi':

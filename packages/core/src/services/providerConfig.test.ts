@@ -99,6 +99,46 @@ describe('resolveProviderConfig', () => {
     ).toThrow(/model/);
   });
 
+  it('defaults fal image config to the fal.run host and a flux model', () => {
+    const cfg = resolveProviderConfig('image', undefined, {
+      OPENGAME_IMAGE_PROVIDER: 'fal',
+      OPENGAME_IMAGE_API_KEY: 'key-id:key-secret',
+    });
+    expect(cfg.provider).toBe('fal');
+    expect(cfg.apiKey).toBe('key-id:key-secret');
+    expect(cfg.baseUrl).toBe('https://fal.run');
+    expect(cfg.model).toBe('fal-ai/flux/schnell');
+  });
+
+  it('lets fal image config override the model endpoint', () => {
+    const cfg = resolveProviderConfig('image', undefined, {
+      OPENGAME_IMAGE_PROVIDER: 'fal',
+      OPENGAME_IMAGE_API_KEY: 'key-id:key-secret',
+      OPENGAME_IMAGE_MODEL: 'fal-ai/flux-pro/v1.1',
+    });
+    expect(cfg.model).toBe('fal-ai/flux-pro/v1.1');
+  });
+
+  it('defaults fal video config when video provider is set', () => {
+    const cfg = resolveProviderConfig('video', undefined, {
+      OPENGAME_VIDEO_PROVIDER: 'fal',
+      OPENGAME_VIDEO_API_KEY: 'key-id:key-secret',
+    });
+    expect(cfg.provider).toBe('fal');
+    expect(cfg.baseUrl).toBe('https://fal.run');
+    expect(cfg.model).toBe('fal-ai/minimax/video-01/image-to-video');
+  });
+
+  it('rejects fal for modalities it has no defaults for', () => {
+    // fal only ships image + video defaults, so audio has no base URL.
+    expect(() =>
+      resolveProviderConfig('audio', undefined, {
+        OPENGAME_AUDIO_PROVIDER: 'fal',
+        OPENGAME_AUDIO_API_KEY: 'key-id:key-secret',
+      }),
+    ).toThrow(/base URL/);
+  });
+
   it('accepts a fully-specified openai-compat config', () => {
     const cfg = resolveProviderConfig('image', undefined, {
       OPENGAME_IMAGE_PROVIDER: 'openai-compat',

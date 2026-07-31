@@ -23,11 +23,12 @@ the interactive `/auth` command.
 
 ## Supported provider families
 
-| Provider name   | Description                                                                                              | Modalities supported           |
-| --------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------ |
-| `tongyi`        | Aliyun DashScope (Wan/Qwen family).                                                                      | reasoning, image, video, audio |
-| `doubao`        | Volcengine ARK (Doubao Seedream/Seedance family).                                                        | reasoning, image, video, audio |
-| `openai-compat` | Any endpoint speaking the OpenAI REST shape (OpenAI, OpenRouter, Together, fal, Stability proxies, ...). | reasoning, image, audio        |
+| Provider name   | Description                                                                                         | Modalities supported           |
+| --------------- | --------------------------------------------------------------------------------------------------- | ------------------------------ |
+| `tongyi`        | Aliyun DashScope (Wan/Qwen family).                                                                 | reasoning, image, video, audio |
+| `doubao`        | Volcengine ARK (Doubao Seedream/Seedance family).                                                   | reasoning, image, video, audio |
+| `fal`           | fal.ai model endpoints (FLUX images + MiniMax video).                                               | image, video                   |
+| `openai-compat` | Any endpoint speaking the OpenAI REST shape (OpenAI, OpenRouter, Together, Stability proxies, ...). | reasoning, image, audio        |
 
 > **Note.** `openai-compat` is intentionally **not** wired up for video,
 > because there is no stable OpenAI-shaped public video API today
@@ -41,8 +42,8 @@ the interactive `/auth` command.
 Each modality reads four environment variables:
 
 ```bash
-OPENGAME_<MODALITY>_PROVIDER   # tongyi | doubao | openai-compat
-OPENGAME_<MODALITY>_API_KEY    # Bearer token sent to the provider
+OPENGAME_<MODALITY>_PROVIDER   # tongyi | doubao | fal | openai-compat
+OPENGAME_<MODALITY>_API_KEY    # credential sent to the provider (see note below)
 OPENGAME_<MODALITY>_BASE_URL   # required for openai-compat; optional override otherwise
 OPENGAME_<MODALITY>_MODEL      # required for openai-compat; optional override otherwise
 ```
@@ -92,14 +93,25 @@ export OPENGAME_AUDIO_BASE_URL=https://api.openai.com/v1
 export OPENGAME_AUDIO_MODEL=gpt-4o-mini
 ```
 
-### Example: an OpenAI-compatible image proxy (e.g. fal.ai)
+### Example: fal.ai for art
 
 ```bash
-export OPENGAME_IMAGE_PROVIDER=openai-compat
-export OPENGAME_IMAGE_API_KEY=$FAL_KEY
-export OPENGAME_IMAGE_BASE_URL=https://fal.run/openai/v1
-export OPENGAME_IMAGE_MODEL=fal-ai/flux/dev
+export OPENGAME_IMAGE_PROVIDER=fal
+export OPENGAME_IMAGE_API_KEY=$FAL_KEY   # the "<key_id>:<key_secret>" pair
+# Both of these are optional; the defaults are shown.
+export OPENGAME_IMAGE_BASE_URL=https://fal.run
+export OPENGAME_IMAGE_MODEL=fal-ai/flux/schnell
 ```
+
+fal is its own provider rather than an `openai-compat` base URL, for three
+reasons: it authenticates with `Authorization: Key <key>` instead of a bearer
+token, every model is its own endpoint (`https://fal.run/<model-id>`) rather
+than a shared `/images/generations` route, and it returns `{ images: [...] }`
+instead of the OpenAI `{ data: [...] }` envelope. Its only OpenAI-shaped
+surface is the OpenRouter-backed chat route, which is not an image API.
+
+Because generation and editing are separate endpoints on fal, image-to-image
+uses `fal-ai/flux/dev/image-to-image` by default.
 
 A copy-paste template for all variables lives at the repository root in
 [`.env.example`](../../../.env.example).
@@ -176,7 +188,7 @@ settings field to set, e.g.:
 ```
 OpenGame is missing API configuration for the "image" modality.
 
-Set OPENGAME_IMAGE_PROVIDER to one of "tongyi", "doubao", or "openai-compat",
+Set OPENGAME_IMAGE_PROVIDER to one of "tongyi", "doubao", "fal", or "openai-compat",
 or add an "openGame.providers.image.provider" entry to your settings.json.
 
 See docs/users/configuration/api-keys.md for the full list of supported variables.

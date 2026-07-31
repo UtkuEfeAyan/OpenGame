@@ -37,12 +37,15 @@
 
 export type Modality = 'reasoning' | 'image' | 'video' | 'audio';
 
-export type ProviderName = 'tongyi' | 'doubao' | 'openai-compat';
+export type ProviderName = 'tongyi' | 'doubao' | 'openai-compat' | 'fal';
 
 export interface ResolvedProviderConfig {
   /** Which provider family this modality talks to. */
   provider: ProviderName;
-  /** Bearer token sent to the provider. */
+  /**
+   * Credential sent to the provider. Most families send this as a bearer
+   * token; `fal` sends it as `Authorization: Key <id>:<secret>`.
+   */
   apiKey: string;
   /** Base URL for the provider (already free of trailing slashes). */
   baseUrl: string;
@@ -131,6 +134,23 @@ const DOUBAO_DEFAULTS: Record<Modality, { baseUrl: string; model: string }> = {
   },
 };
 
+// fal.ai exposes one endpoint per model at https://fal.run/<model-id>, so the
+// "base URL" is just the host and the model id becomes the path.
+const FAL_DEFAULTS: Partial<
+  Record<Modality, { baseUrl: string; model: string }>
+> = {
+  image: {
+    baseUrl: 'https://fal.run',
+    model: 'fal-ai/flux/schnell',
+  },
+  // Default I2V model for character animation sheets. Override with
+  // OPENGAME_VIDEO_MODEL if you prefer Kling / Luma / etc.
+  video: {
+    baseUrl: 'https://fal.run',
+    model: 'fal-ai/minimax/video-01/image-to-video',
+  },
+};
+
 // openai-compat has no sensible default model — the user MUST supply one,
 // because the right choice depends entirely on which compatible API they
 // point us at (OpenAI, OpenRouter, Together, Stability proxy, fal, ...).
@@ -149,7 +169,13 @@ function envName(modality: Modality, suffix: string): string {
 const LEGACY_KEY_FALLBACKS: Record<Modality, string[]> = {
   reasoning: ['REASONING_MODEL_API_KEY', 'DASHSCOPE_API_KEY', 'OPENAI_API_KEY'],
   image: ['IMAGE_MODEL_API_KEY', 'DASHSCOPE_API_KEY'],
-  video: ['VIDEO_MODEL_API_KEY', 'IMAGE_MODEL_API_KEY', 'DASHSCOPE_API_KEY'],
+  video: [
+    'VIDEO_MODEL_API_KEY',
+    'IMAGE_MODEL_API_KEY',
+    'DASHSCOPE_API_KEY',
+    'FAL_KEY',
+    'OPENGAME_IMAGE_API_KEY',
+  ],
   audio: ['AUDIO_MODEL_API_KEY', 'IMAGE_MODEL_API_KEY', 'DASHSCOPE_API_KEY'],
 };
 
@@ -186,7 +212,12 @@ function trimSlashes(url: string): string {
 }
 
 function isProviderName(value: unknown): value is ProviderName {
-  return value === 'tongyi' || value === 'doubao' || value === 'openai-compat';
+  return (
+    value === 'tongyi' ||
+    value === 'doubao' ||
+    value === 'openai-compat' ||
+    value === 'fal'
+  );
 }
 
 /**
@@ -223,7 +254,7 @@ export function resolveProviderConfig(
   if (!provider) {
     throw new MissingProviderConfigError(
       modality,
-      `Set ${envName(modality, 'PROVIDER')} to one of "tongyi", "doubao", or "openai-compat", ` +
+      `Set ${envName(modality, 'PROVIDER')} to one of "tongyi", "doubao", "fal", or "openai-compat", ` +
         `or add an "openGame.providers.${modality}.provider" entry to your settings.json.`,
     );
   }
@@ -249,7 +280,9 @@ export function resolveProviderConfig(
       ? DOUBAO_DEFAULTS[modality]
       : provider === 'tongyi'
         ? TONGYI_DEFAULTS[modality]
-        : undefined;
+        : provider === 'fal'
+          ? FAL_DEFAULTS[modality]
+          : undefined;
 
   const baseUrl =
     env[envName(modality, 'BASE_URL')] ??
@@ -258,7 +291,8 @@ export function resolveProviderConfig(
     defaults?.baseUrl;
 
   if (!baseUrl) {
-    // Only reachable for openai-compat, which has no built-in default.
+    // Reachable for openai-compat (no built-in default at all) and for fal
+    // on the modalities it doesn't ship defaults for.
     throw new MissingProviderConfigError(
       modality,
       `No base URL configured for "${modality}". Set ${envName(modality, 'BASE_URL')} ` +

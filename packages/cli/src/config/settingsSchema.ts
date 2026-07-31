@@ -19,20 +19,10 @@ import {
 import type { CustomTheme } from '../ui/themes/theme.js';
 
 export type SettingsType =
-  | 'boolean'
-  | 'string'
-  | 'number'
-  | 'array'
-  | 'object'
-  | 'enum';
+  'boolean' | 'string' | 'number' | 'array' | 'object' | 'enum';
 
 export type SettingsValue =
-  | boolean
-  | string
-  | number
-  | string[]
-  | object
-  | undefined;
+  boolean | string | number | string[] | object | undefined;
 
 /**
  * Setting datatypes that "toggle" through a fixed list of options
@@ -558,8 +548,7 @@ const SETTINGS_SCHEMA = {
         category: 'Model',
         requiresRestart: false,
         default: undefined as
-          | Record<string, { tokenBudget?: number }>
-          | undefined,
+          Record<string, { tokenBudget?: number }> | undefined,
         description: 'Settings for summarizing tool output.',
         showInDialog: false,
       },
@@ -1218,25 +1207,25 @@ const SETTINGS_SCHEMA = {
         default: undefined as
           | {
               reasoning?: {
-                provider?: 'tongyi' | 'doubao' | 'openai-compat';
+                provider?: 'tongyi' | 'doubao' | 'openai-compat' | 'fal';
                 apiKey?: string;
                 baseUrl?: string;
                 model?: string;
               };
               image?: {
-                provider?: 'tongyi' | 'doubao' | 'openai-compat';
+                provider?: 'tongyi' | 'doubao' | 'openai-compat' | 'fal';
                 apiKey?: string;
                 baseUrl?: string;
                 model?: string;
               };
               video?: {
-                provider?: 'tongyi' | 'doubao' | 'openai-compat';
+                provider?: 'tongyi' | 'doubao' | 'openai-compat' | 'fal';
                 apiKey?: string;
                 baseUrl?: string;
                 model?: string;
               };
               audio?: {
-                provider?: 'tongyi' | 'doubao' | 'openai-compat';
+                provider?: 'tongyi' | 'doubao' | 'openai-compat' | 'fal';
                 apiKey?: string;
                 baseUrl?: string;
                 model?: string;

@@ -47,12 +47,16 @@ const IMAGE_EDIT_DEFAULTS: Record<ProviderName, string | undefined> = {
   tongyi: 'wanx2.1-imageedit',
   doubao: 'doubao-seedream-4-0-250828',
   'openai-compat': undefined, // falls back to the same gen model
+  // fal splits text-to-image and image-to-image into separate endpoint ids,
+  // so editing can't reuse the generation model the way other families do.
+  fal: 'fal-ai/flux/dev/image-to-image',
 };
 
 const VIDEO_T2V_DEFAULTS: Record<ProviderName, string | undefined> = {
   tongyi: 'wan2.5-t2v-preview',
   doubao: 'doubao-seedance-1-0-pro-250528',
   'openai-compat': undefined,
+  fal: 'fal-ai/minimax/video-01',
 };
 
 // ============== Model Router ==============
@@ -283,7 +287,7 @@ function createDisabledAudioService(): IAudioService {
  */
 export function createModelRouter(
   options: {
-    modelType?: 'tongyi' | 'doubao' | 'openai-compat';
+    modelType?: 'tongyi' | 'doubao' | 'openai-compat' | 'fal';
     providers?: OpenGameProvidersSettings;
   } = {},
 ): ModelRouter {
@@ -291,9 +295,16 @@ export function createModelRouter(
 
   // If the caller passed a legacy `modelType`, fold it into the providers
   // hint for any modality that doesn't already have an explicit provider.
+  // fal is image-first: only fold into `image`. Video must be opted in via
+  // OPENGAME_VIDEO_* / settings — otherwise GenerateAssets with
+  // model_type=fal wrongly requires a video key for static sprites.
   const merged: OpenGameProvidersSettings = providers ? { ...providers } : {};
   if (modelType) {
-    for (const m of ['image', 'video', 'audio'] as const) {
+    const modalities =
+      modelType === 'fal'
+        ? (['image'] as const)
+        : (['image', 'video', 'audio'] as const);
+    for (const m of modalities) {
       const existing = merged[m] ?? {};
       merged[m] = { ...existing, provider: existing.provider ?? modelType };
     }

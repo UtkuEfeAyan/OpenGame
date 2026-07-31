@@ -8,7 +8,7 @@
 export interface ModelConfig {
   apiKey: string;
   baseUrl: string;
-  modelType: 'tongyi' | 'doubao' | 'openai-compat';
+  modelType: 'tongyi' | 'doubao' | 'openai-compat' | 'fal';
 }
 
 export interface ImageModelConfig extends ModelConfig {

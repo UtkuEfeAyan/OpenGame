@@ -993,11 +993,11 @@ export class GenerateAssetsTool extends BaseDeclarativeTool<
           },
           model_type: {
             type: 'string',
-            enum: ['tongyi', 'doubao', 'openai-compat'],
+            enum: ['tongyi', 'doubao', 'openai-compat', 'fal'],
             description:
-              'Optional hint for the asset-generation provider family. ' +
+              'Optional hint for the asset-generation provider family. Prefer `fal` for sprites/backgrounds. ' +
               'Most users should configure providers via env vars or settings.json instead — ' +
-              'see docs/users/configuration/api-keys.md.',
+              'see docs/users/configuration/api-keys.md. Env vars always win over this hint.',
           },
           assets: {
             type: 'array',

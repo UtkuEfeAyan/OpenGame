@@ -31,8 +31,11 @@ const ENV_TEMPLATE: Record<Modality, string[]> = {
     '# export OPENGAME_REASONING_MODEL=gpt-4o-mini                    # only for openai-compat',
   ],
   image: [
-    'export OPENGAME_IMAGE_PROVIDER=tongyi',
+    'export OPENGAME_IMAGE_PROVIDER=tongyi   # tongyi | doubao | fal | openai-compat',
     'export OPENGAME_IMAGE_API_KEY=sk-...',
+    '# For fal.ai, the key is "<key_id>:<key_secret>" and the model is an endpoint id:',
+    '# export OPENGAME_IMAGE_PROVIDER=fal',
+    '# export OPENGAME_IMAGE_MODEL=fal-ai/flux/schnell',
   ],
   video: [
     'export OPENGAME_VIDEO_PROVIDER=tongyi',

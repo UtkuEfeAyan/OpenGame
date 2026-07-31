@@ -1,6 +1,6 @@
 /**
  * Image Generation Service
- * Supports Tongyi and Doubao models
+ * Supports Tongyi, Doubao, fal.ai, and any OpenAI-compatible image API
  * Inspired by PiXelDa's model architecture
  */
 
@@ -448,9 +448,12 @@ export class DoubaoImageService extends BaseService {
 //   POST {baseUrl}/images/edits        (multipart) { model, prompt, image }
 //
 // This covers the official OpenAI API (DALL-E / gpt-image-1), Stability
-// proxies, fal.ai's OpenAI shim, OpenRouter image routes, Together.ai's
-// image endpoints, etc. Sizes are passed through as-is (callers should
-// use that provider's native vocabulary, e.g. "1024x1024").
+// proxies, OpenRouter image routes, Together.ai's image endpoints, etc.
+// Sizes are passed through as-is (callers should use that provider's native
+// vocabulary, e.g. "1024x1024").
+//
+// Note: fal.ai does NOT fit here. Its only OpenAI-compatible surface is the
+// OpenRouter-backed chat route, not images — see FalImageService below.
 
 export class OpenAICompatImageService extends BaseService {
   private config: ImageModelConfig;
@@ -536,6 +539,102 @@ export class OpenAICompatImageService extends BaseService {
   }
 }
 
+// ============== fal.ai Image Service ==============
+//
+// fal is NOT OpenAI-shaped, which is why it needs its own service:
+//   - auth is `Authorization: Key <key_id>:<key_secret>`, not a bearer token
+//   - each model is its own endpoint, POST https://fal.run/<model-id>
+//   - sizes go in an `image_size: { width, height }` object
+//   - results come back as `{ images: [{ url }] }`
+//
+// Synchronous /fal.run is used rather than the queue API: OpenGame generates
+// one asset per call and already has retry/backoff in BaseService, so polling
+// a queue would add latency and failure modes for no benefit.
+
+interface FalImageResponse {
+  images?: Array<{ url?: string }>;
+  detail?: unknown;
+}
+
+export class FalImageService extends BaseService {
+  private config: ImageModelConfig;
+
+  constructor(config: ImageModelConfig) {
+    super();
+    this.config = config;
+  }
+
+  /** Accepts "1024x1024" or the legacy "1024*1024" and yields fal's object form. */
+  private parseSize(size: string): { width: number; height: number } {
+    const match = size.match(/^(\d+)\s*[x*]\s*(\d+)$/i);
+    if (!match) {
+      return { width: 1024, height: 1024 };
+    }
+    return { width: Number(match[1]), height: Number(match[2]) };
+  }
+
+  private async post(
+    model: string,
+    body: Record<string, unknown>,
+  ): Promise<string> {
+    const url = `${this.config.baseUrl}/${model}`;
+
+    const response = await this.fetchWithRetry(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Key ${this.config.apiKey}`,
+      },
+      body: JSON.stringify(body),
+    });
+
+    if (!response.ok) {
+      const errorBody = await response.text();
+      throw new Error(
+        `fal image API failed: ${response.status} - ${errorBody}`,
+      );
+    }
+
+    const data = (await response.json()) as FalImageResponse;
+    const imageUrl = data.images?.[0]?.url;
+    if (!imageUrl) {
+      throw new Error(
+        `fal image API returned no image URL: ${JSON.stringify(data).slice(0, 300)}`,
+      );
+    }
+    return imageUrl;
+  }
+
+  async generateImage(
+    prompt: string,
+    size: string = '1024x1024',
+  ): Promise<string> {
+    this.log(`Generating image with fal: ${prompt.substring(0, 50)}...`);
+
+    return this.post(this.config.modelNameGeneration, {
+      prompt,
+      image_size: this.parseSize(size),
+      num_images: 1,
+    });
+  }
+
+  async editImage(
+    referenceImageUrl: string,
+    prompt: string,
+    _previousFrameUrl?: string | null,
+  ): Promise<string> {
+    this.log(`Editing image with fal: ${prompt.substring(0, 50)}...`);
+
+    // fal's image-to-image endpoints take the reference as `image_url`. The
+    // editing model is a separate endpoint id from the generation one.
+    return this.post(this.config.modelNameEditing, {
+      prompt,
+      image_url: referenceImageUrl,
+      num_images: 1,
+    });
+  }
+}
+
 // ============== Image Service Interface ==============
 
 export interface IImageService {
@@ -555,6 +654,8 @@ export function createImageService(config: ImageModelConfig): IImageService {
       return new DoubaoImageService(config);
     case 'openai-compat':
       return new OpenAICompatImageService(config);
+    case 'fal':
+      return new FalImageService(config);
     case 'tongyi':
     default:
       return new TongyiImageService(config);
