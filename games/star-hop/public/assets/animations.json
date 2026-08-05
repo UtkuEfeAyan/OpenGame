@@ -1,0 +1,30 @@
+{
+  "anims": [
+    {
+      "key": "spritesheet_default_anim",
+      "type": "frame",
+      "frames": [
+        {
+          "key": "spritesheet_default",
+          "duration": 150
+        }
+      ],
+      "repeat": -1,
+      "originX": 0.5,
+      "originY": 1
+    },
+    {
+      "key": "spritesheet_retina_anim",
+      "type": "frame",
+      "frames": [
+        {
+          "key": "spritesheet_retina",
+          "duration": 150
+        }
+      ],
+      "repeat": -1,
+      "originX": 0.5,
+      "originY": 1
+    }
+  ]
+}

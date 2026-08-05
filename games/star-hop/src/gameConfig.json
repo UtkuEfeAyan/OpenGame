@@ -1,0 +1,218 @@
+{
+  "screenSize": {
+    "width": { "value": 800, "type": "number" },
+    "height": { "value": 600, "type": "number" }
+  },
+  "renderConfig": {
+    "pixelArt": { "value": false, "type": "boolean" }
+  },
+  "gridConfig": {
+    "cellSize": {
+      "value": 64,
+      "type": "number",
+      "description": "Default grid cell size for template levels"
+    },
+    "gridWidth": {
+      "value": 10,
+      "type": "number",
+      "description": "Default grid width for template levels"
+    },
+    "gridHeight": {
+      "value": 10,
+      "type": "number",
+      "description": "Default grid height for template levels"
+    },
+    "maxMoves": {
+      "value": -1,
+      "type": "number",
+      "description": "Default move cap for template levels"
+    }
+  },
+  "player": {
+    "maxHealth": {
+      "value": 3,
+      "type": "number",
+      "description": "Player maximum hearts"
+    },
+    "moveSpeed": {
+      "value": 260,
+      "type": "number",
+      "description": "Horizontal movement speed"
+    },
+    "jumpVelocity": {
+      "value": 540,
+      "type": "number",
+      "description": "Initial jump velocity"
+    },
+    "doubleJumpVelocity": {
+      "value": 500,
+      "type": "number",
+      "description": "Double jump velocity"
+    },
+    "gravity": {
+      "value": 1200,
+      "type": "number",
+      "description": "Gravity applied to the player"
+    },
+    "drag": {
+      "value": 0.85,
+      "type": "number",
+      "description": "Horizontal drag when no input"
+    },
+    "coyoteTimeMs": {
+      "value": 120,
+      "type": "number",
+      "description": "Grace period to jump after leaving ground"
+    },
+    "jumpBufferMs": {
+      "value": 120,
+      "type": "number",
+      "description": "Grace period to jump before landing"
+    },
+    "invulnerabilityMs": {
+      "value": 1400,
+      "type": "number",
+      "description": "I-frames after taking damage"
+    },
+    "knockbackX": {
+      "value": 180,
+      "type": "number",
+      "description": "Horizontal knockback on hit"
+    },
+    "knockbackY": {
+      "value": 260,
+      "type": "number",
+      "description": "Vertical knockback on hit"
+    },
+    "bounceVelocity": {
+      "value": 360,
+      "type": "number",
+      "description": "Bounce velocity when stomping enemy"
+    }
+  },
+  "abilities": {
+    "doubleJump": {
+      "value": false,
+      "type": "boolean",
+      "description": "Whether player can double jump"
+    }
+  },
+  "enemies": {
+    "crawlerHealth": {
+      "value": 1,
+      "type": "number",
+      "description": "Crawler enemy health"
+    },
+    "crawlerDamage": {
+      "value": 1,
+      "type": "number",
+      "description": "Crawler contact damage in hearts"
+    },
+    "crawlerSpeed": {
+      "value": 100,
+      "type": "number",
+      "description": "Crawler movement speed"
+    },
+    "flyerHealth": {
+      "value": 1,
+      "type": "number",
+      "description": "Flyer enemy health"
+    },
+    "flyerDamage": {
+      "value": 1,
+      "type": "number",
+      "description": "Flyer contact damage in hearts"
+    },
+    "flyerSpeed": {
+      "value": 120,
+      "type": "number",
+      "description": "Flyer movement speed"
+    },
+    "turretHealth": {
+      "value": 2,
+      "type": "number",
+      "description": "Turret enemy health"
+    },
+    "turretDamage": {
+      "value": 1,
+      "type": "number",
+      "description": "Turret contact damage in hearts"
+    },
+    "turretFireRateMs": {
+      "value": 1400,
+      "type": "number",
+      "description": "Turret fire interval in milliseconds"
+    },
+    "bossHealth": {
+      "value": 3,
+      "type": "number",
+      "description": "Mini-boss health in stomps"
+    },
+    "bossDamage": {
+      "value": 1,
+      "type": "number",
+      "description": "Boss contact damage in hearts"
+    },
+    "bossSpeed": {
+      "value": 130,
+      "type": "number",
+      "description": "Boss movement speed"
+    }
+  },
+  "world": {
+    "tileSize": {
+      "value": 32,
+      "type": "number",
+      "description": "Tile size in pixels"
+    },
+    "roomWidthTiles": {
+      "value": 40,
+      "type": "number",
+      "description": "Room width in tiles"
+    },
+    "roomHeightTiles": {
+      "value": 24,
+      "type": "number",
+      "description": "Room height in tiles"
+    },
+    "deathZoneOffset": {
+      "value": 200,
+      "type": "number",
+      "description": "Distance below room before respawn"
+    },
+    "spawnImmunityMs": {
+      "value": 600,
+      "type": "number",
+      "description": "Immunity after room transition"
+    }
+  },
+  "camera": {
+    "zoom": {
+      "value": 1,
+      "type": "number",
+      "description": "Camera zoom level"
+    },
+    "lerp": {
+      "value": 0.08,
+      "type": "number",
+      "description": "Camera follow lerp"
+    }
+  },
+  "ui": {
+    "heartSize": {
+      "value": 28,
+      "type": "number",
+      "description": "Heart icon size"
+    },
+    "starSize": {
+      "value": 24,
+      "type": "number",
+      "description": "Star icon size"
+    },
+    "mapCellSize": {
+      "value": 16,
+      "type": "number",
+      "description": "Mini-map cell size"
+    }
+  }
+}

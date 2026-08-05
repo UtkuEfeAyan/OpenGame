@@ -1,0 +1,9 @@
+node_modules
+dist
+.DS_Store
+*.local
+.env
+.env.*
+!.env.example
+# Vendored Phaser copy is unused (import from the npm `phaser` package)
+src/phaser.js

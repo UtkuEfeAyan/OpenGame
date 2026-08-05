@@ -75,6 +75,15 @@ export {
   type ProviderStatus,
   type ProviderConfigSource,
 } from './services/providerConfig.js';
+export {
+  FAL_IMAGE_PRESETS,
+  FAL_IMAGE_PRESET_IDS,
+  isFalImagePresetId,
+  matchFalImagePreset,
+  falEditModelForGeneration,
+  type FalImagePresetId,
+  type FalImagePreset,
+} from './services/falPresets.js';
 
 // Export IDE specific logic
 export * from './ide/ide-client.js';

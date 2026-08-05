@@ -32,6 +32,7 @@ import { restoreCommand } from '../ui/commands/restoreCommand.js';
 import { resumeCommand } from '../ui/commands/resumeCommand.js';
 import { settingsCommand } from '../ui/commands/settingsCommand.js';
 import { setupCommand } from '../ui/commands/setupCommand.js';
+import { aiKeysCommand } from '../ui/commands/aiKeysCommand.js';
 import { statsCommand } from '../ui/commands/statsCommand.js';
 import { summaryCommand } from '../ui/commands/summaryCommand.js';
 import { terminalSetupCommand } from '../ui/commands/terminalSetupCommand.js';
@@ -85,6 +86,7 @@ export class BuiltinCommandLoader implements ICommandLoader {
       toolsCommand,
       settingsCommand,
       setupCommand,
+      aiKeysCommand,
       vimCommand,
       setupGithubCommand,
       terminalSetupCommand,

@@ -1,0 +1,471 @@
+{
+  "images": {
+    "files": [
+      {
+        "type": "image",
+        "key": "cloudLayer1",
+        "url": "Backgrounds/Elements/cloudLayer1.png"
+      },
+      {
+        "type": "image",
+        "key": "cloudLayer2",
+        "url": "Backgrounds/Elements/cloudLayer2.png"
+      },
+      {
+        "type": "image",
+        "key": "cloudLayerB1",
+        "url": "Backgrounds/Elements/cloudLayerB1.png"
+      },
+      {
+        "type": "image",
+        "key": "cloudLayerB2",
+        "url": "Backgrounds/Elements/cloudLayerB2.png"
+      },
+      {
+        "type": "image",
+        "key": "groundLayer1",
+        "url": "Backgrounds/Elements/groundLayer1.png"
+      },
+      {
+        "type": "image",
+        "key": "groundLayer2",
+        "url": "Backgrounds/Elements/groundLayer2.png"
+      },
+      {
+        "type": "image",
+        "key": "hills",
+        "url": "Backgrounds/Elements/hills.png"
+      },
+      {
+        "type": "image",
+        "key": "hillsLarge",
+        "url": "Backgrounds/Elements/hillsLarge.png"
+      },
+      {
+        "type": "image",
+        "key": "mountainA",
+        "url": "Backgrounds/Elements/mountainA.png"
+      },
+      {
+        "type": "image",
+        "key": "mountainB",
+        "url": "Backgrounds/Elements/mountainB.png"
+      },
+      {
+        "type": "image",
+        "key": "mountainC",
+        "url": "Backgrounds/Elements/mountainC.png"
+      },
+      {
+        "type": "image",
+        "key": "mountains",
+        "url": "Backgrounds/Elements/mountains.png"
+      },
+      {
+        "type": "image",
+        "key": "backgroundCastles",
+        "url": "Backgrounds/backgroundCastles.png"
+      },
+      {
+        "type": "image",
+        "key": "backgroundColorDesert",
+        "url": "Backgrounds/backgroundColorDesert.png"
+      },
+      {
+        "type": "image",
+        "key": "backgroundColorFall",
+        "url": "Backgrounds/backgroundColorFall.png"
+      },
+      {
+        "type": "image",
+        "key": "backgroundColorForest",
+        "url": "Backgrounds/backgroundColorForest.png"
+      },
+      {
+        "type": "image",
+        "key": "backgroundColorGrass",
+        "url": "Backgrounds/backgroundColorGrass.png"
+      },
+      {
+        "type": "image",
+        "key": "backgroundDesert",
+        "url": "Backgrounds/backgroundDesert.png"
+      },
+      {
+        "type": "image",
+        "key": "backgroundEmpty",
+        "url": "Backgrounds/backgroundEmpty.png"
+      },
+      {
+        "type": "image",
+        "key": "backgroundForest",
+        "url": "Backgrounds/backgroundForest.png"
+      },
+      {
+        "type": "image",
+        "key": "bush1",
+        "url": "PNG/Default/bush1.png"
+      },
+      {
+        "type": "image",
+        "key": "bush2",
+        "url": "PNG/Default/bush2.png"
+      },
+      {
+        "type": "image",
+        "key": "bush3",
+        "url": "PNG/Default/bush3.png"
+      },
+      {
+        "type": "image",
+        "key": "bush4",
+        "url": "PNG/Default/bush4.png"
+      },
+      {
+        "type": "image",
+        "key": "bushAlt1",
+        "url": "PNG/Default/bushAlt1.png"
+      },
+      {
+        "type": "image",
+        "key": "bushAlt2",
+        "url": "PNG/Default/bushAlt2.png"
+      },
+      {
+        "type": "image",
+        "key": "bushAlt3",
+        "url": "PNG/Default/bushAlt3.png"
+      },
+      {
+        "type": "image",
+        "key": "bushAlt4",
+        "url": "PNG/Default/bushAlt4.png"
+      },
+      {
+        "type": "image",
+        "key": "bushOrange1",
+        "url": "PNG/Default/bushOrange1.png"
+      },
+      {
+        "type": "image",
+        "key": "bushOrange2",
+        "url": "PNG/Default/bushOrange2.png"
+      },
+      {
+        "type": "image",
+        "key": "bushOrange3",
+        "url": "PNG/Default/bushOrange3.png"
+      },
+      {
+        "type": "image",
+        "key": "bushOrange4",
+        "url": "PNG/Default/bushOrange4.png"
+      },
+      {
+        "type": "image",
+        "key": "cactus1",
+        "url": "PNG/Default/cactus1.png"
+      },
+      {
+        "type": "image",
+        "key": "cactus2",
+        "url": "PNG/Default/cactus2.png"
+      },
+      {
+        "type": "image",
+        "key": "cactus3",
+        "url": "PNG/Default/cactus3.png"
+      },
+      {
+        "type": "image",
+        "key": "castleSmall",
+        "url": "PNG/Default/castleSmall.png"
+      },
+      {
+        "type": "image",
+        "key": "castleSmallAlt",
+        "url": "PNG/Default/castleSmallAlt.png"
+      },
+      {
+        "type": "image",
+        "key": "castleWall",
+        "url": "PNG/Default/castleWall.png"
+      },
+      {
+        "type": "image",
+        "key": "castleWallAlt",
+        "url": "PNG/Default/castleWallAlt.png"
+      },
+      {
+        "type": "image",
+        "key": "cloud1",
+        "url": "PNG/Default/cloud1.png"
+      },
+      {
+        "type": "image",
+        "key": "cloud2",
+        "url": "PNG/Default/cloud2.png"
+      },
+      {
+        "type": "image",
+        "key": "cloud3",
+        "url": "PNG/Default/cloud3.png"
+      },
+      {
+        "type": "image",
+        "key": "cloud4",
+        "url": "PNG/Default/cloud4.png"
+      },
+      {
+        "type": "image",
+        "key": "cloud5",
+        "url": "PNG/Default/cloud5.png"
+      },
+      {
+        "type": "image",
+        "key": "cloud6",
+        "url": "PNG/Default/cloud6.png"
+      },
+      {
+        "type": "image",
+        "key": "cloud7",
+        "url": "PNG/Default/cloud7.png"
+      },
+      {
+        "type": "image",
+        "key": "cloud8",
+        "url": "PNG/Default/cloud8.png"
+      },
+      {
+        "type": "image",
+        "key": "fence",
+        "url": "PNG/Default/fence.png"
+      },
+      {
+        "type": "image",
+        "key": "fenceIron",
+        "url": "PNG/Default/fenceIron.png"
+      },
+      {
+        "type": "image",
+        "key": "house1",
+        "url": "PNG/Default/house1.png"
+      },
+      {
+        "type": "image",
+        "key": "house2",
+        "url": "PNG/Default/house2.png"
+      },
+      {
+        "type": "image",
+        "key": "houseAlt1",
+        "url": "PNG/Default/houseAlt1.png"
+      },
+      {
+        "type": "image",
+        "key": "houseAlt2",
+        "url": "PNG/Default/houseAlt2.png"
+      },
+      {
+        "type": "image",
+        "key": "houseSmall1",
+        "url": "PNG/Default/houseSmall1.png"
+      },
+      {
+        "type": "image",
+        "key": "houseSmall2",
+        "url": "PNG/Default/houseSmall2.png"
+      },
+      {
+        "type": "image",
+        "key": "houseSmallAlt1",
+        "url": "PNG/Default/houseSmallAlt1.png"
+      },
+      {
+        "type": "image",
+        "key": "houseSmallAlt2",
+        "url": "PNG/Default/houseSmallAlt2.png"
+      },
+      {
+        "type": "image",
+        "key": "moon",
+        "url": "PNG/Default/moon.png"
+      },
+      {
+        "type": "image",
+        "key": "moonFull",
+        "url": "PNG/Default/moonFull.png"
+      },
+      {
+        "type": "image",
+        "key": "pyramid",
+        "url": "PNG/Default/pyramid.png"
+      },
+      {
+        "type": "image",
+        "key": "pyramidMayan",
+        "url": "PNG/Default/pyramidMayan.png"
+      },
+      {
+        "type": "image",
+        "key": "sun",
+        "url": "PNG/Default/sun.png"
+      },
+      {
+        "type": "image",
+        "key": "tower",
+        "url": "PNG/Default/tower.png"
+      },
+      {
+        "type": "image",
+        "key": "towerAlt",
+        "url": "PNG/Default/towerAlt.png"
+      },
+      {
+        "type": "image",
+        "key": "towerSmall",
+        "url": "PNG/Default/towerSmall.png"
+      },
+      {
+        "type": "image",
+        "key": "towerSmallAlt",
+        "url": "PNG/Default/towerSmallAlt.png"
+      },
+      {
+        "type": "image",
+        "key": "tree",
+        "url": "PNG/Default/tree.png"
+      },
+      {
+        "type": "image",
+        "key": "treeDead",
+        "url": "PNG/Default/treeDead.png"
+      },
+      {
+        "type": "image",
+        "key": "treeFrozen",
+        "url": "PNG/Default/treeFrozen.png"
+      },
+      {
+        "type": "image",
+        "key": "treeLong",
+        "url": "PNG/Default/treeLong.png"
+      },
+      {
+        "type": "image",
+        "key": "treeLongFrozen",
+        "url": "PNG/Default/treeLongFrozen.png"
+      },
+      {
+        "type": "image",
+        "key": "treeLongOrange",
+        "url": "PNG/Default/treeLongOrange.png"
+      },
+      {
+        "type": "image",
+        "key": "treeLongSnow",
+        "url": "PNG/Default/treeLongSnow.png"
+      },
+      {
+        "type": "image",
+        "key": "treeOrange",
+        "url": "PNG/Default/treeOrange.png"
+      },
+      {
+        "type": "image",
+        "key": "treePalm",
+        "url": "PNG/Default/treePalm.png"
+      },
+      {
+        "type": "image",
+        "key": "treePine",
+        "url": "PNG/Default/treePine.png"
+      },
+      {
+        "type": "image",
+        "key": "treePineFrozen",
+        "url": "PNG/Default/treePineFrozen.png"
+      },
+      {
+        "type": "image",
+        "key": "treePineOrange",
+        "url": "PNG/Default/treePineOrange.png"
+      },
+      {
+        "type": "image",
+        "key": "treePineSnow",
+        "url": "PNG/Default/treePineSnow.png"
+      },
+      {
+        "type": "image",
+        "key": "treeSmall_green1",
+        "url": "PNG/Default/treeSmall_green1.png"
+      },
+      {
+        "type": "image",
+        "key": "treeSmall_green2",
+        "url": "PNG/Default/treeSmall_green2.png"
+      },
+      {
+        "type": "image",
+        "key": "treeSmall_green3",
+        "url": "PNG/Default/treeSmall_green3.png"
+      },
+      {
+        "type": "image",
+        "key": "treeSmall_greenAlt1",
+        "url": "PNG/Default/treeSmall_greenAlt1.png"
+      },
+      {
+        "type": "image",
+        "key": "treeSmall_greenAlt2",
+        "url": "PNG/Default/treeSmall_greenAlt2.png"
+      },
+      {
+        "type": "image",
+        "key": "treeSmall_greenAlt3",
+        "url": "PNG/Default/treeSmall_greenAlt3.png"
+      },
+      {
+        "type": "image",
+        "key": "treeSmall_orange1",
+        "url": "PNG/Default/treeSmall_orange1.png"
+      },
+      {
+        "type": "image",
+        "key": "treeSmall_orange2",
+        "url": "PNG/Default/treeSmall_orange2.png"
+      },
+      {
+        "type": "image",
+        "key": "treeSmall_orange3",
+        "url": "PNG/Default/treeSmall_orange3.png"
+      },
+      {
+        "type": "image",
+        "key": "treeSnow",
+        "url": "PNG/Default/treeSnow.png"
+      },
+      {
+        "type": "image",
+        "key": "Preview",
+        "url": "Preview.png"
+      },
+      {
+        "type": "image",
+        "key": "Sample",
+        "url": "Sample.png"
+      },
+      {
+        "type": "image",
+        "key": "spritesheet_default",
+        "url": "Spritesheet/spritesheet_default.png"
+      },
+      {
+        "type": "image",
+        "key": "spritesheet_retina",
+        "url": "Spritesheet/spritesheet_retina.png"
+      }
+    ]
+  }
+}

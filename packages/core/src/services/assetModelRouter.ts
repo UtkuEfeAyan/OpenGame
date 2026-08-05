@@ -35,6 +35,7 @@ import {
   type ProviderName,
   type ResolvedProviderConfig,
 } from './providerConfig.js';
+import { falEditModelForGeneration } from './falPresets.js';
 
 // ============== Per-provider model defaults ==============
 //
@@ -47,10 +48,25 @@ const IMAGE_EDIT_DEFAULTS: Record<ProviderName, string | undefined> = {
   tongyi: 'wanx2.1-imageedit',
   doubao: 'doubao-seedream-4-0-250828',
   'openai-compat': undefined, // falls back to the same gen model
-  // fal splits text-to-image and image-to-image into separate endpoint ids,
-  // so editing can't reuse the generation model the way other families do.
+  // fal splits text-to-image and image-to-image into separate endpoint ids.
+  // The concrete edit endpoint is resolved via falEditModelForGeneration()
+  // so /aikeys preset turbo|klein|schnell stays in sync.
   fal: 'fal-ai/flux/dev/image-to-image',
 };
+
+function resolveImageEditModel(
+  provider: ProviderName,
+  generationModel: string,
+): string {
+  if (provider === 'fal') {
+    const fromEnv = process.env['OPENGAME_IMAGE_EDIT_MODEL'];
+    if (fromEnv && fromEnv.trim() !== '') {
+      return fromEnv.trim();
+    }
+    return falEditModelForGeneration(generationModel);
+  }
+  return IMAGE_EDIT_DEFAULTS[provider] ?? generationModel;
+}
 
 const VIDEO_T2V_DEFAULTS: Record<ProviderName, string | undefined> = {
   tongyi: 'wan2.5-t2v-preview',
@@ -87,9 +103,10 @@ export class ModelRouter {
       baseUrl: this.imageConfig.baseUrl,
       modelType: this.imageConfig.provider,
       modelNameGeneration: this.imageConfig.model,
-      modelNameEditing:
-        IMAGE_EDIT_DEFAULTS[this.imageConfig.provider] ??
+      modelNameEditing: resolveImageEditModel(
+        this.imageConfig.provider,
         this.imageConfig.model,
+      ),
     };
     this.imageService = createImageService(imageModelConfig);
 

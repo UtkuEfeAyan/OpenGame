@@ -74,6 +74,12 @@ vi.mock('../ui/commands/quitCommand.js', () => ({
 vi.mock('../ui/commands/statsCommand.js', () => ({ statsCommand: {} }));
 vi.mock('../ui/commands/themeCommand.js', () => ({ themeCommand: {} }));
 vi.mock('../ui/commands/toolsCommand.js', () => ({ toolsCommand: {} }));
+vi.mock('../ui/commands/setupCommand.js', () => ({
+  setupCommand: { name: 'setup' },
+}));
+vi.mock('../ui/commands/aiKeysCommand.js', () => ({
+  aiKeysCommand: { name: 'aikeys' },
+}));
 vi.mock('../ui/commands/mcpCommand.js', () => ({
   mcpCommand: {
     name: 'mcp',

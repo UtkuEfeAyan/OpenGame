@@ -1,0 +1,21 @@
+{
+  "audio": {
+    "files": [
+      {
+        "type": "audio",
+        "key": "bgm",
+        "url": "assets/bgm.wav"
+      },
+      {
+        "type": "audio",
+        "key": "sfx_collect",
+        "url": "assets/sfx_collect.wav"
+      },
+      {
+        "type": "audio",
+        "key": "sfx_jump",
+        "url": "assets/sfx_jump.wav"
+      }
+    ]
+  }
+}

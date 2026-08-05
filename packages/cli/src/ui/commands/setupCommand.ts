@@ -115,6 +115,9 @@ export const setupCommand: SlashCommand = {
     sections.push('  "openGame": { "providers": { "<modality>": { ... } } }');
     sections.push('');
     sections.push(
+      'Quick switch: /aikeys preset schnell|turbo|klein   ·   /aikeys fal-key <id>:<secret>',
+    );
+    sections.push(
       'Full reference: docs/users/configuration/api-keys.md  ·  template: .env.example',
     );
 

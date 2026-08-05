@@ -111,7 +111,27 @@ instead of the OpenAI `{ data: [...] }` envelope. Its only OpenAI-shaped
 surface is the OpenRouter-backed chat route, which is not an image API.
 
 Because generation and editing are separate endpoints on fal, image-to-image
-uses `fal-ai/flux/dev/image-to-image` by default.
+uses `fal-ai/flux/dev/image-to-image` by default when you are on FLUX.1
+schnell. Higher-quality FLUX.2 presets pair with their own edit endpoints.
+
+### Switching fal image quality from the CLI
+
+Inside an interactive OpenGame session you can swap presets (and keys) without
+hand-editing `.env`:
+
+```text
+/aikeys                         # show status
+/aikeys preset schnell          # FLUX.1 [schnell] — cheap/fast (default)
+/aikeys preset turbo            # FLUX.2 [dev] Turbo
+/aikeys preset klein            # FLUX.2 [klein] 9B
+/aikeys fal-key <id>:<secret>   # update fal key for image + video
+/aikeys key reasoning sk-...    # update one modality's API key
+/aikeys model image fal-ai/...  # set a custom fal endpoint id
+```
+
+`/aikeys` updates `process.env` for the current session and upserts the matching
+lines in your project `.env` (plus `~/.qwen/settings.json`). Video stays on the
+configured fal video model (MiniMax by default) — FLUX presets are image-only.
 
 A copy-paste template for all variables lives at the repository root in
 [`.env.example`](../../../.env.example).
