@@ -17,8 +17,9 @@ export default class Boss extends BaseEnemy {
     this.health = gameConfig.enemies.bossHealth.value;
     this.damage = gameConfig.enemies.bossDamage.value;
     this.moveSpeed = this.normalSpeed;
-    this.body!.setSize(80, 80);
-    this.body!.setOffset(24, 40);
+    this.setDisplaySize(96, 96);
+    this.body!.setSize(18, 18);
+    this.body!.setOffset(3, 4);
   }
 
   public executeAI(delta: number): void {
@@ -36,13 +37,13 @@ export default class Boss extends BaseEnemy {
         }
         break;
       case 'chase':
-        this.moveTowardsPlayer(player.x, delta);
+        this.moveTowardsPlayer(player.x, this.normalSpeed);
         if (distanceToPlayer < 140 && this.stateTimer <= 0) {
           this.changeState('charge');
         }
         break;
       case 'charge':
-        this.moveTowardsPlayer(player.x, delta, this.chargeSpeed);
+        this.moveTowardsPlayer(player.x, this.chargeSpeed);
         if (
           this.stateTimer <= 0 ||
           this.body!.blocked.right ||
@@ -53,7 +54,9 @@ export default class Boss extends BaseEnemy {
         break;
       case 'stunned':
         this.setVelocityX(0);
+        this.setTint(0x88aaff);
         if (this.stateTimer <= 0) {
+          this.clearTint();
           this.changeState('chase');
         }
         break;
@@ -64,6 +67,7 @@ export default class Boss extends BaseEnemy {
 
   private changeState(newState: BossState): void {
     this.aiState = newState;
+    this.clearTint();
     switch (newState) {
       case 'idle':
         this.stateTimer = 0;
@@ -73,6 +77,7 @@ export default class Boss extends BaseEnemy {
         break;
       case 'charge':
         this.stateTimer = 900;
+        this.setTint(0xff6666);
         break;
       case 'stunned':
         this.stateTimer = 1200;
@@ -80,14 +85,19 @@ export default class Boss extends BaseEnemy {
     }
   }
 
-  private moveTowardsPlayer(
-    playerX: number,
-    _delta: number,
-    speed?: number,
-  ): void {
+  private moveTowardsPlayer(playerX: number, speed: number): void {
     const dir = playerX >= this.x ? 1 : -1;
     this.facingDirection = dir > 0 ? 'right' : 'left';
-    this.setVelocityX(dir * (speed ?? this.normalSpeed));
+    this.setVelocityX(dir * speed);
+  }
+
+  public takeDamage(amount: number): void {
+    // Extra vulnerability while stunned
+    const mul = this.aiState === 'stunned' ? 1 : 1;
+    super.takeDamage(amount * mul);
+    if (!this.isEnemyDead() && this.aiState !== 'stunned') {
+      this.changeState('stunned');
+    }
   }
 
   protected die(): void {

@@ -14,8 +14,9 @@ export default class Crawler extends BaseEnemy {
     this.damage = gameConfig.enemies.crawlerDamage.value;
     this.moveSpeed = gameConfig.enemies.crawlerSpeed.value;
     this.patrolDistance = patrolDistance * gameConfig.world.tileSize.value;
-    this.body!.setSize(40, 28);
-    this.body!.setOffset(12, 20);
+    this.setDisplaySize(40, 40);
+    this.body!.setSize(16, 14);
+    this.body!.setOffset(4, 8);
   }
 
   public executeAI(_delta: number): void {

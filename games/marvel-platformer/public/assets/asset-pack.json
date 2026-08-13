@@ -1,0 +1,61 @@
+{
+  "audio": {
+    "files": [
+      {
+        "type": "audio",
+        "key": "new_york_bgm",
+        "url": "assets/new_york_bgm.wav"
+      },
+      {
+        "type": "audio",
+        "key": "helicarrier_bgm",
+        "url": "assets/helicarrier_bgm.wav"
+      },
+      {
+        "type": "audio",
+        "key": "titan_bgm",
+        "url": "assets/titan_bgm.wav"
+      },
+      {
+        "type": "audio",
+        "key": "attack_sfx",
+        "url": "assets/attack_sfx.wav"
+      },
+      {
+        "type": "audio",
+        "key": "jump_sfx",
+        "url": "assets/jump_sfx.wav"
+      },
+      {
+        "type": "audio",
+        "key": "ranged_attack_sfx",
+        "url": "assets/ranged_attack_sfx.wav"
+      },
+      {
+        "type": "audio",
+        "key": "damage_sfx",
+        "url": "assets/damage_sfx.wav"
+      },
+      {
+        "type": "audio",
+        "key": "death_sfx",
+        "url": "assets/death_sfx.wav"
+      },
+      {
+        "type": "audio",
+        "key": "coin_sfx",
+        "url": "assets/coin_sfx.wav"
+      },
+      {
+        "type": "audio",
+        "key": "victory_sfx",
+        "url": "assets/victory_sfx.wav"
+      },
+      {
+        "type": "audio",
+        "key": "ultimate_sfx",
+        "url": "assets/ultimate_sfx.wav"
+      }
+    ]
+  }
+}

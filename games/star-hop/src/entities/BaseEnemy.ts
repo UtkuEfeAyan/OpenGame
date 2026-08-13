@@ -31,6 +31,7 @@ export default abstract class BaseEnemy extends Phaser.Physics.Arcade.Sprite {
     this.health -= amount;
     this.flashTimer = 120;
     this.setTint(0xffffff);
+    this.gameScene.spawnEnemyHit(this.x, this.y);
     if (this.health <= 0) {
       this.die();
     }

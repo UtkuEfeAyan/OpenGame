@@ -1,6 +1,8 @@
 import Phaser from 'phaser';
 import * as utils from '../utils';
 
+const SAVE_KEY = 'kidvania_save';
+
 export default class TitleScreen extends Phaser.Scene {
   private bgm?: Phaser.Sound.BaseSound;
 
@@ -11,12 +13,13 @@ export default class TitleScreen extends Phaser.Scene {
   create(): void {
     const width = this.cameras.main.width;
     const height = this.cameras.main.height;
+    const hasSave = this.hasSave();
 
     const bg = this.add.tileSprite(0, 0, width, height, 'bg_cavern');
     bg.setOrigin(0, 0);
     bg.setScrollFactor(0);
 
-    const title = this.add.text(width / 2, height / 2 - 90, 'STAR HOP', {
+    const title = this.add.text(width / 2, height / 2 - 110, 'STAR HOP', {
       fontFamily: 'monospace',
       fontSize: '58px',
       color: '#ffd166',
@@ -27,7 +30,7 @@ export default class TitleScreen extends Phaser.Scene {
 
     const subtitle = this.add.text(
       width / 2,
-      height / 2 - 20,
+      height / 2 - 40,
       'Jump, collect, win!',
       {
         fontFamily: 'monospace',
@@ -37,7 +40,8 @@ export default class TitleScreen extends Phaser.Scene {
     );
     subtitle.setOrigin(0.5);
 
-    const playBtn = this.add.text(width / 2, height / 2 + 70, '▶ PLAY', {
+    const playY = hasSave ? height / 2 + 40 : height / 2 + 70;
+    const playBtn = this.add.text(width / 2, playY, '▶ PLAY', {
       fontFamily: 'monospace',
       fontSize: '36px',
       color: '#2ec4b6',
@@ -57,17 +61,39 @@ export default class TitleScreen extends Phaser.Scene {
       repeat: -1,
     });
 
-    playBtn.on('pointerdown', () => this.startGame());
+    playBtn.on('pointerdown', () => this.startGame(false));
     playBtn.on('pointerover', () => playBtn.setTint(0xccffff));
     playBtn.on('pointerout', () => playBtn.clearTint());
 
-    this.input.keyboard!.once('keydown-ENTER', () => this.startGame());
-    this.input.keyboard!.once('keydown-SPACE', () => this.startGame());
+    if (hasSave) {
+      const continueBtn = this.add.text(
+        width / 2,
+        height / 2 + 110,
+        '▶ CONTINUE',
+        {
+          fontFamily: 'monospace',
+          fontSize: '28px',
+          color: '#ffd166',
+          stroke: '#000000',
+          strokeThickness: 5,
+          backgroundColor: '#1a1a2e',
+          padding: { x: 20, y: 10 },
+        },
+      );
+      continueBtn.setOrigin(0.5);
+      continueBtn.setInteractive({ useHandCursor: true });
+      continueBtn.on('pointerdown', () => this.startGame(true));
+      continueBtn.on('pointerover', () => continueBtn.setTint(0xffffaa));
+      continueBtn.on('pointerout', () => continueBtn.clearTint());
+    }
+
+    this.input.keyboard!.once('keydown-ENTER', () => this.startGame(hasSave));
+    this.input.keyboard!.once('keydown-SPACE', () => this.startGame(hasSave));
 
     const hint = this.add.text(
       width / 2,
-      height / 2 + 160,
-      'Tap PLAY to start',
+      height / 2 + 180,
+      hasSave ? 'Continue or start fresh' : 'Tap PLAY to start',
       {
         fontFamily: 'monospace',
         fontSize: '16px',
@@ -80,8 +106,19 @@ export default class TitleScreen extends Phaser.Scene {
     this.bgm?.play();
   }
 
-  private startGame(): void {
+  private hasSave(): boolean {
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return false;
+      const data = JSON.parse(raw);
+      return typeof data?.roomId === 'number';
+    } catch {
+      return false;
+    }
+  }
+
+  private startGame(continueGame: boolean): void {
     this.bgm?.stop();
-    this.scene.start('GameScene');
+    this.scene.start('GameScene', { continueGame });
   }
 }

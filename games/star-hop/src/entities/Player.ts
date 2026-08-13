@@ -65,8 +65,10 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
     body.setGravityY(0);
     this.setDragX(0);
     this.setCollideWorldBounds(false);
-    body.setSize(32, 48);
-    body.setOffset(16, 16);
+    // Kenney character tiles are 24×24; display larger for kid readability
+    this.setDisplaySize(48, 48);
+    body.setSize(14, 18);
+    body.setOffset(5, 5);
 
     this.setupInput(scene);
     this.setDepth(10);
@@ -264,10 +266,17 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
     const onGround = utils.isOnGround(this);
 
     if (!onGround) {
+      if (this.anims.isPlaying) this.anims.stop();
       this.setTexture('player_jump');
     } else if (Math.abs(vx) > 10) {
-      this.setTexture('player');
+      if (
+        !this.anims.isPlaying ||
+        this.anims.currentAnim?.key !== 'player_walk'
+      ) {
+        this.play('player_walk', true);
+      }
     } else {
+      if (this.anims.isPlaying) this.anims.stop();
       this.setTexture('player');
     }
   }
