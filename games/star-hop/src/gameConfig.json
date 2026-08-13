@@ -4,7 +4,7 @@
     "height": { "value": 600, "type": "number" }
   },
   "renderConfig": {
-    "pixelArt": { "value": false, "type": "boolean" }
+    "pixelArt": { "value": true, "type": "boolean" }
   },
   "gridConfig": {
     "cellSize": {
@@ -188,7 +188,7 @@
   },
   "camera": {
     "zoom": {
-      "value": 1,
+      "value": 1.35,
       "type": "number",
       "description": "Camera zoom level"
     },

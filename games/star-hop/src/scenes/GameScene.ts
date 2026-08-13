@@ -1,9 +1,22 @@
 import Phaser from 'phaser';
 import Player from '../entities/Player';
-import Enemy from '../entities/Enemy';
+import BaseEnemy from '../entities/BaseEnemy';
+import Crawler from '../entities/Crawler';
+import Flyer from '../entities/Flyer';
+import Turret from '../entities/Turret';
+import Boss from '../entities/Boss';
 import { ROOMS, type RoomData, type RoomTransition } from '../levels/roomData';
 import gameConfig from '../gameConfig.json';
 import * as utils from '../utils';
+
+const SAVE_KEY = 'kidvania_save';
+
+const ROOM_BACKGROUNDS = [
+  'bg_cavern',
+  'bg_fungal',
+  'bg_crystal',
+  'bg_boss',
+] as const;
 
 interface SaveData {
   roomId: number;
@@ -46,6 +59,7 @@ export default class GameScene extends Phaser.Scene {
 
   private uiHearts: Phaser.GameObjects.Image[] = [];
   private uiStarText!: Phaser.GameObjects.Text;
+  private uiAbilityIcon!: Phaser.GameObjects.Image;
   private uiMapGraphics!: Phaser.GameObjects.Graphics;
 
   constructor() {
@@ -66,14 +80,26 @@ export default class GameScene extends Phaser.Scene {
     };
   }
 
-  init(_data: { continueGame?: boolean }): void {
-    this.clearSaveData();
+  init(data: { continueGame?: boolean }): void {
     this.bossDefeated = false;
     this.victoryStarSpawned = false;
-    this.starsCollected = 0;
-    this.collectedStarKeys = new Set();
     this.totalStars =
       ROOMS.reduce((sum, room) => sum + room.stars.length, 0) + 1;
+
+    if (data?.continueGame) {
+      const loaded = this.loadSaveData();
+      if (loaded) {
+        this.saveData = loaded;
+        this.starsCollected = loaded.stars;
+        this.collectedStarKeys = new Set(loaded.collectedStarKeys);
+        this.mapRevealed = ROOMS.map((_, i) => i <= loaded.roomId);
+        return;
+      }
+    }
+
+    this.clearSaveData();
+    this.starsCollected = 0;
+    this.collectedStarKeys = new Set();
     this.saveData = this.createDefaultSave();
     this.mapRevealed = [false, false, false, false];
   }
@@ -90,11 +116,34 @@ export default class GameScene extends Phaser.Scene {
   }
 
   private clearSaveData(): void {
-    localStorage.removeItem('kidvania_save');
+    localStorage.removeItem(SAVE_KEY);
   }
 
   private persistSaveData(): void {
-    localStorage.setItem('kidvania_save', JSON.stringify(this.saveData));
+    localStorage.setItem(SAVE_KEY, JSON.stringify(this.saveData));
+  }
+
+  private loadSaveData(): SaveData | null {
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return null;
+      const data = JSON.parse(raw) as Partial<SaveData>;
+      if (typeof data.roomId !== 'number' || typeof data.x !== 'number') {
+        return null;
+      }
+      return {
+        roomId: data.roomId,
+        x: data.x,
+        y: data.y ?? this.tileToWorld(ROOMS[0].playerStart.y),
+        hasDoubleJump: !!data.hasDoubleJump,
+        stars: data.stars ?? 0,
+        collectedStarKeys: Array.isArray(data.collectedStarKeys)
+          ? data.collectedStarKeys
+          : [],
+      };
+    } catch {
+      return null;
+    }
   }
 
   create(): void {
@@ -162,8 +211,8 @@ export default class GameScene extends Phaser.Scene {
   update(_time: number, delta: number): void {
     this.player.update(_time, delta);
 
-    this.enemies.children.iterate((child: any) => {
-      const enemy = child as Enemy;
+    this.enemies.children.iterate((child) => {
+      const enemy = child as BaseEnemy;
       if (enemy && enemy.active) {
         enemy.update(_time, delta);
       }
@@ -200,6 +249,7 @@ export default class GameScene extends Phaser.Scene {
       room.heightTiles * gameConfig.world.tileSize.value,
     );
 
+    this.applyRoomBackground(roomId);
     this.buildRoomTiles(room);
     this.spawnEnemies(room);
     this.spawnStars(room);
@@ -258,18 +308,33 @@ export default class GameScene extends Phaser.Scene {
     }
   }
 
+  private applyRoomBackground(roomId: number): void {
+    const key = ROOM_BACKGROUNDS[roomId] ?? 'bg_cavern';
+    if (this.textures.exists(key)) {
+      this.background.setTexture(key);
+    }
+  }
+
   private spawnEnemies(room: RoomData): void {
     const tileSize = gameConfig.world.tileSize.value;
     for (const spawn of room.enemies) {
       const x = spawn.x * tileSize + tileSize / 2;
       const y = spawn.y * tileSize + tileSize / 2;
-      const enemy = new Enemy(
-        this,
-        x,
-        y,
-        spawn.type,
-        spawn.patrolDistance ?? 4,
-      );
+      let enemy: BaseEnemy;
+      switch (spawn.type) {
+        case 'flyer':
+          enemy = new Flyer(this, x, y, spawn.patrolDistance ?? 4);
+          break;
+        case 'turret':
+          enemy = new Turret(this, x, y);
+          break;
+        case 'boss':
+          enemy = new Boss(this, x, y);
+          break;
+        default:
+          enemy = new Crawler(this, x, y, spawn.patrolDistance ?? 4);
+          break;
+      }
       this.enemies.add(enemy);
     }
   }
@@ -363,7 +428,7 @@ export default class GameScene extends Phaser.Scene {
       this.platforms,
       undefined,
       (enemyObj, platform) => {
-        const enemy = enemyObj as Enemy;
+        const enemy = enemyObj as BaseEnemy;
         const eBody = enemy.body as Phaser.Physics.Arcade.Body;
         const platBody = (platform as Phaser.GameObjects.Image)
           .body as Phaser.Physics.Arcade.StaticBody;
@@ -389,7 +454,7 @@ export default class GameScene extends Phaser.Scene {
       this.player,
       this.enemies,
       (_player, enemyObj) => {
-        const enemy = enemyObj as Enemy;
+        const enemy = enemyObj as BaseEnemy;
         if (enemy.isEnemyDead()) return;
         this.handleEnemyContact(enemy);
       },
@@ -415,7 +480,7 @@ export default class GameScene extends Phaser.Scene {
     );
   }
 
-  private handleEnemyContact(enemy: Enemy): void {
+  private handleEnemyContact(enemy: BaseEnemy): void {
     const pBody = this.player.body as Phaser.Physics.Arcade.Body;
     const eBody = enemy.body as Phaser.Physics.Arcade.Body;
 
@@ -458,7 +523,8 @@ export default class GameScene extends Phaser.Scene {
     this.playPowerUpSound();
     this.spawnSparkles(pickup.x, pickup.y);
     pickup.destroy();
-    this.showMessage('DOUBLE JUMP!');
+    this.showMessage('✨ JUMP×2');
+    this.uiAbilityIcon?.setVisible(true);
     this.persistSaveData();
   }
 
@@ -714,6 +780,13 @@ export default class GameScene extends Phaser.Scene {
     this.uiStarText.setScrollFactor(0);
     this.uiStarText.setDepth(depth);
 
+    // Double-jump ability icon (shown after unlock)
+    this.uiAbilityIcon = this.add.image(20, 92, 'double_jump_heart');
+    this.uiAbilityIcon.setDisplaySize(28, 28);
+    this.uiAbilityIcon.setScrollFactor(0);
+    this.uiAbilityIcon.setDepth(depth);
+    this.uiAbilityIcon.setVisible(this.player.getHasDoubleJump());
+
     // Mini map
     this.uiMapGraphics = this.add.graphics();
     this.uiMapGraphics.setScrollFactor(0);
@@ -729,6 +802,7 @@ export default class GameScene extends Phaser.Scene {
 
     // Stars
     this.uiStarText.setText(`⭐ ${this.starsCollected}`);
+    this.uiAbilityIcon.setVisible(this.player.getHasDoubleJump());
 
     // Mini map
     this.uiMapGraphics.clear();

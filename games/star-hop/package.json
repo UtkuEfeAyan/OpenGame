@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.1",
   "type": "module",
-  "description": "Half-finished kid Metroidvania platformer (Star Hop) generated with OpenGame.",
+  "description": "Kid Metroidvania platformer (Star Hop) — 4 rooms, double jump, mini-boss.",
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit",

@@ -1,4 +1,4 @@
-export type EnemyType = 'crawler' | 'boss';
+export type EnemyType = 'crawler' | 'flyer' | 'turret' | 'boss';
 
 export interface EnemySpawn {
   type: EnemyType;
@@ -197,6 +197,7 @@ const room1 = buildRoom(
   ],
   [
     { type: 'crawler', x: 15, y: 21, patrolDistance: 4 },
+    { type: 'flyer', x: 26, y: 10, patrolDistance: 5 },
     { type: 'crawler', x: 32, y: 12, patrolDistance: 4 },
   ],
   [
@@ -260,7 +261,11 @@ const room2 = buildRoom(
     // Floor shaft opening down to room 1
     rowWithHoles(fullWall(), [36]),
   ],
-  [{ type: 'crawler', x: 10, y: 21, patrolDistance: 4 }],
+  [
+    { type: 'crawler', x: 10, y: 21, patrolDistance: 4 },
+    { type: 'turret', x: 28, y: 16 },
+    { type: 'flyer', x: 20, y: 12, patrolDistance: 4 },
+  ],
   [
     { x: 6, y: 20 },
     { x: 23, y: 16 },

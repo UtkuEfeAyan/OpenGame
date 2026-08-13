@@ -1,0 +1,16 @@
+{
+  "anims": [
+    {
+      "key": "bobber_float",
+      "frames": [{ "key": "bobber_default" }],
+      "frameRate": 1,
+      "repeat": -1
+    },
+    {
+      "key": "bubble_rise",
+      "frames": [{ "key": "bubble" }],
+      "frameRate": 4,
+      "repeat": -1
+    }
+  ]
+}

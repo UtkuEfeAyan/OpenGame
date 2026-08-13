@@ -1,6 +1,6 @@
 # Star Hop
 
-Half-finished kid-friendly Metroidvania platformer moved out of the OpenGame monorepo root.
+Kid-friendly 4-room Metroidvania platformer (ages ~5–8). Jump, collect stars, unlock double jump, stomp the mini-boss, win.
 
 ## Run
 
@@ -10,16 +10,27 @@ npm install
 npm run dev
 ```
 
-Then open the printed local URL (port 8080).
+Open the printed local URL (port 8080).
 
-## Continue with OpenGame (low token burn)
+## Controls
 
-Run OpenGame **from this folder**, not the monorepo root:
+- **Move:** Arrow keys / WASD / on-screen ← →
+- **Jump:** Space / W / ↑ / on-screen ↑ (double jump after the pink heart)
+- **Goal:** Collect stars, beat the boss, grab the victory star
+
+## Rooms
+
+1. Sunny Cavern → 2. Fungal Tunnels (double-jump heart) → 3. Crystal Shaft (high ledge) → 4. Boss Arena
+
+## Assets
+
+Gameplay sprites come from **Kenney Pixel Platformer** under `public/assets/Tiles/`. Icons (stars, hearts, flowers) are small canvas-drawn helpers. Audio is in `public/assets/game/`.
+
+## Continue with OpenGame
 
 ```bash
 cd /Users/mr.x/OpenGame/games/star-hop
-# with opengame on PATH, or:
 node ../../scripts/start.js
 ```
 
-Prefer Kenney packs under `/Users/mr.x/OpenGame/assets/` via `discover_assets` / `scan_assets` instead of Fal generation when quota is tight.
+Prefer Kenney packs via `discover_assets` / `scan_assets` instead of Fal when quota is tight.
