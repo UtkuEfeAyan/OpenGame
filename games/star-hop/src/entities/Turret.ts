@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import BaseEnemy from './BaseEnemy';
 import type GameScene from '../scenes/GameScene';
 import gameConfig from '../gameConfig.json';
+import * as utils from '../utils';
 
 export default class Turret extends BaseEnemy {
   private fireRateMs: number = gameConfig.enemies.turretFireRateMs.value;
@@ -14,9 +15,10 @@ export default class Turret extends BaseEnemy {
     const body = this.body as Phaser.Physics.Arcade.Body;
     body.setAllowGravity(false);
     body.setImmovable(true);
-    this.setDisplaySize(40, 40);
-    body.setSize(16, 16);
-    body.setOffset(4, 4);
+    this.setOrigin(0.5, 1);
+    this.setDisplaySize(56, 30);
+    body.setSize(40, 22);
+    body.setOffset(this.width * 0.5 - 20, this.height - 22);
     this.patrolDistance = 0;
   }
 

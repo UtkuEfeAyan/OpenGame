@@ -1,6 +1,7 @@
 import BaseEnemy from './BaseEnemy';
 import type GameScene from '../scenes/GameScene';
 import gameConfig from '../gameConfig.json';
+import * as utils from '../utils';
 
 type BossState = 'idle' | 'chase' | 'charge' | 'stunned';
 
@@ -17,9 +18,7 @@ export default class Boss extends BaseEnemy {
     this.health = gameConfig.enemies.bossHealth.value;
     this.damage = gameConfig.enemies.bossDamage.value;
     this.moveSpeed = this.normalSpeed;
-    this.setDisplaySize(96, 96);
-    this.body!.setSize(18, 18);
-    this.body!.setOffset(3, 4);
+    utils.configureSideSprite(this, 72, 138, 28, 40);
   }
 
   public executeAI(delta: number): void {

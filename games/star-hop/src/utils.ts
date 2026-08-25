@@ -668,3 +668,20 @@ export const faceDirection = (
 ): void => {
   sprite.setFlipX(direction === 'left');
 };
+
+/** Bottom-anchored hitbox for Kenney Side-view character sprites. */
+export const configureSideSprite = (
+  sprite: Phaser.Physics.Arcade.Sprite,
+  displayWidth: number,
+  displayHeight: number,
+  bodyWidth: number,
+  bodyHeight: number,
+): void => {
+  sprite.setOrigin(0.5, 1);
+  sprite.setDisplaySize(displayWidth, displayHeight);
+  const body = sprite.body as Phaser.Physics.Arcade.Body;
+  const offsetX = sprite.width * 0.5 - bodyWidth * 0.5;
+  const offsetY = sprite.height - bodyHeight;
+  body.setSize(bodyWidth, bodyHeight);
+  body.setOffset(offsetX, offsetY);
+};

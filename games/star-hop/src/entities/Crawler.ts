@@ -1,6 +1,7 @@
 import BaseEnemy from './BaseEnemy';
 import type GameScene from '../scenes/GameScene';
 import gameConfig from '../gameConfig.json';
+import * as utils from '../utils';
 
 export default class Crawler extends BaseEnemy {
   constructor(
@@ -14,9 +15,7 @@ export default class Crawler extends BaseEnemy {
     this.damage = gameConfig.enemies.crawlerDamage.value;
     this.moveSpeed = gameConfig.enemies.crawlerSpeed.value;
     this.patrolDistance = patrolDistance * gameConfig.world.tileSize.value;
-    this.setDisplaySize(40, 40);
-    this.body!.setSize(16, 14);
-    this.body!.setOffset(4, 8);
+    utils.configureSideSprite(this, 48, 92, 20, 28);
   }
 
   public executeAI(_delta: number): void {
