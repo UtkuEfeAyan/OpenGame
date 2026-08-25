@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import BaseEnemy from './BaseEnemy';
 import type GameScene from '../scenes/GameScene';
 import gameConfig from '../gameConfig.json';
+import * as utils from '../utils';
 
 export default class Flyer extends BaseEnemy {
   private bobOffset: number = 0;
@@ -20,9 +21,7 @@ export default class Flyer extends BaseEnemy {
     this.patrolDistance = patrolDistance * gameConfig.world.tileSize.value;
     const body = this.body as Phaser.Physics.Arcade.Body;
     body.setAllowGravity(false);
-    this.setDisplaySize(40, 40);
-    body.setSize(16, 12);
-    body.setOffset(4, 6);
+    utils.configureSideSprite(this, 44, 85, 18, 22);
   }
 
   public executeAI(delta: number): void {

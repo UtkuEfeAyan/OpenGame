@@ -65,10 +65,8 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
     body.setGravityY(0);
     this.setDragX(0);
     this.setCollideWorldBounds(false);
-    // Kenney character tiles are 24×24; display larger for kid readability
-    this.setDisplaySize(48, 48);
-    body.setSize(14, 18);
-    body.setOffset(5, 5);
+    // Kenney Side astronaut (40×72) — feet anchored to ground
+    utils.configureSideSprite(this, 56, 100, 22, 34);
 
     this.setupInput(scene);
     this.setDepth(10);

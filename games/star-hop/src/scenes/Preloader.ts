@@ -1,8 +1,8 @@
 import Phaser from 'phaser';
 
 /**
- * Loads Kenney pixel-platformer sprites for gameplay art and generates
- * lightweight canvas icons (star, hearts, particles) that have no pack match.
+ * Loads Kenney Space Kit Side-view sci-fi sprites for characters and
+ * generates lightweight canvas icons (star, hearts, particles).
  */
 export default class Preloader extends Phaser.Scene {
   constructor() {
@@ -10,14 +10,14 @@ export default class Preloader extends Phaser.Scene {
   }
 
   preload(): void {
-    // Kenney Pixel Platformer — characters
-    this.load.image('player', 'assets/Tiles/Characters/tile_0001.png');
-    this.load.image('player_run', 'assets/Tiles/Characters/tile_0000.png');
-    this.load.image('player_jump', 'assets/Tiles/Characters/tile_0000.png');
-    this.load.image('enemy_blob', 'assets/Tiles/Characters/tile_0005.png');
-    this.load.image('enemy_flyer', 'assets/Tiles/Characters/tile_0018.png');
-    this.load.image('enemy_turret', 'assets/Tiles/Characters/tile_0011.png');
-    this.load.image('boss_blob', 'assets/Tiles/Characters/tile_0006.png');
+    // Kenney Space Kit — Side-view sci-fi characters (Star Hop skins)
+    this.load.image('player', 'assets/Side/astronautA.png');
+    this.load.image('player_run', 'assets/Side/astronautB.png');
+    this.load.image('player_jump', 'assets/Side/astronautA.png');
+    this.load.image('enemy_blob', 'assets/Side/alien.png');
+    this.load.image('enemy_flyer', 'assets/Side/alien.png');
+    this.load.image('enemy_turret', 'assets/Side/machine_generator.png');
+    this.load.image('boss_blob', 'assets/Side/alien.png');
 
     // Kenney Pixel Platformer — tiles / backdrop
     this.load.image('tile_ground', 'assets/Tiles/tile_0019.png');

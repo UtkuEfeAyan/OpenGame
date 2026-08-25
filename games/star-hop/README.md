@@ -24,7 +24,7 @@ Open the printed local URL (port 8080).
 
 ## Assets
 
-Gameplay sprites come from **Kenney Pixel Platformer** under `public/assets/Tiles/`. Icons (stars, hearts, flowers) are small canvas-drawn helpers. Audio is in `public/assets/game/`.
+Gameplay sprites come from **Kenney Space Kit** Side-view characters under `public/assets/Side/` (astronaut player, alien enemies). Icons (stars, hearts, flowers) are small canvas-drawn helpers. Audio is in `public/assets/game/`.
 
 ## Continue with OpenGame
 
